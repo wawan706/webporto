@@ -1,0 +1,132 @@
+/* content.js: SEMUA halaman ada di objek PAGES.
+   Tambah halaman baru = tambah satu entri.
+     kunci : path (breadcrumb dibuat otomatis dari path)
+     title : judul untuk breadcrumb
+     render: fungsi pengembalian HTML
+     init  : (opsional) dijalankan setelah halaman tampil */
+
+const PAGES = {
+  '': {
+    title: 'Beranda',
+    render: () => `
+      <section class="hero">
+        <div>
+          <h1>Halo, saya <em>Muhammad Setiawan Pratama</em></h1>
+          <p class="lead">Saya belajar bagaimana komputer bekerja, dari transistor sampai teori bahasa formal. Di sini ada CV, proyek, dan catatan belajar yang saya tulis ulang dengan bahasa sederhana.</p>
+          <p>Fokus saat ini: teori komputasi, elektronika digital, dasar aerospace.</p>
+        </div>
+        <svg viewBox="0 0 320 240" fill="none" stroke="var(--accent)" stroke-width="1.6" aria-hidden="true">
+          <rect x="20" y="20" width="80" height="44" rx="12" fill="var(--soft)"/><rect x="220" y="20" width="80" height="44" rx="12"/>
+          <rect x="120" y="98" width="80" height="44" rx="12" fill="var(--soft)"/><rect x="120" y="180" width="80" height="44" rx="12"/>
+          <path d="M100 42h30v56M220 42h-30v56M160 142v38" stroke-dasharray="5 4"/>
+          <circle cx="60" cy="42" r="9"/><path d="M245 42h30M245 33h30M245 51h30"/>
+        </svg>
+      </section>
+      ${grid([
+        { href: '/cv',      icon: 'cv',      title: 'CV',      desc: 'Pendidikan, skill, dan pengalaman' },
+        { href: '/project', icon: 'project', title: 'Project', desc: 'Karya dan eksperimen' },
+        { href: '/materi',  icon: 'book',    title: 'Materi',  desc: 'Catatan belajar untuk pemula' },
+      ])}`,
+  },
+
+  '/cv': {
+    title: 'CV',
+    render: () => `
+      <h1>Curriculum Vitae</h1>
+      <button class="btn no-print" onclick="print()">Cetak atau simpan PDF</button>
+      <h2>Pendidikan</h2>
+      <div class="timeline">
+        <div><small>2022 - sekarang</small><br><b>S1 [Program Studi]</b>, [Universitas]<br>IPK [x.xx]</div>
+        <div><small>2019 - 2022</small><br><b>SMA/SMK [Nama Sekolah]</b></div>
+      </div>
+      <h2>Keahlian teknis</h2>
+      <p>${badges(['HTML/CSS', 'JavaScript', 'Python', 'C/C++', 'Git', 'Rangkaian digital'])}</p>
+      <h2>Pengalaman dan organisasi</h2>
+      <div class="timeline">
+        <div><small>2023 - 2024</small><br><b>[Jabatan]</b>, [Organisasi]<br>Peran dan hasil singkat.</div>
+      </div>
+      <h2>Pencapaian</h2>
+      <ul><li>[Juara, penghargaan, atau sertifikasi], [tahun]</li></ul>`,
+  },
+
+  '/project': {
+    title: 'Project',
+    render: () => {
+      const projects = [
+        { name: 'Website portofolio', cat: 'web',         desc: 'Situs statis tanpa framework.',     tech: ['HTML', 'CSS', 'JS'] },
+        { name: 'Simulator DFA',      cat: 'web',         desc: 'Visualisasi automata di browser.',  tech: ['JS', 'SVG'] },
+        { name: 'Lampu lalu lintas',  cat: 'elektronika', desc: 'Rangkaian dengan gerbang logika.',  tech: ['Arduino', 'C++'] },
+        { name: 'Pelacak roket mini', cat: 'aerospace',   desc: 'Telemetri sederhana dari sensor.',  tech: ['Python', 'IMU'] },
+      ];
+      const filters = ['semua', 'web', 'elektronika', 'aerospace'];
+      return `
+        <h1>Project</h1>
+        <div class="chips" role="group" aria-label="Filter kategori">
+          ${filters.map((f, i) => `<button data-filter="${f}" aria-pressed="${i === 0}">${f}</button>`).join('')}
+        </div>
+        <div class="grid" id="project-list">
+          ${projects.map((p) => `
+            <article class="card" data-cat="${p.cat}">
+              <h3>${p.name}</h3><p>${p.desc}</p>
+              <p>${badges(p.tech)}</p>
+              <p><a href="#/project">GitHub</a> | <a href="#/project">Demo</a></p>
+            </article>`).join('')}
+        </div>`;
+    },
+    init() {
+      const buttons = [...document.querySelectorAll('[data-filter]')];
+      buttons.forEach((btn) => btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', b === btn));
+        document.querySelectorAll('#project-list [data-cat]').forEach((el) => {
+          el.hidden = btn.dataset.filter !== 'semua' && el.dataset.cat !== btn.dataset.filter;
+        });
+      }));
+    },
+  },
+
+  /* ----- Materi ----- */
+  '/materi': {
+    title: 'Materi',
+    render: () => `
+      <h1>Perpustakaan materi</h1>
+      <p class="lead">Pilih satu bidang. Tiap bidang punya warna sendiri.</p>
+      ${grid([
+        { href: '/materi/it',          icon: 'it',      title: 'IT',          desc: 'Ilmu komputer dan rekayasa perangkat lunak' },
+        { href: '/materi/elektronika', icon: 'circuit', title: 'Elektronika', desc: 'Rangkaian, komponen, sistem digital' },
+        { href: '/materi/aerospace',   icon: 'rocket',  title: 'Aerospace',   desc: 'Penerbangan, orbit, telemetri' },
+      ])}`,
+  },
+  '/materi/elektronika': { title: 'Elektronika', render: () => stub('Elektronika') },
+  '/materi/aerospace':   { title: 'Aerospace',   render: () => stub('Aerospace') },
+
+  '/materi/it': {
+    title: 'IT',
+    render: () => `
+      <h1>IT</h1><p class="lead">Sub-bidang yang sedang saya catat.</p>
+      ${grid([
+        { href: '/materi/it/algoritma',       icon: 'it', title: 'Algoritma dan Struktur Data', desc: 'Segera hadir' },
+        { href: '/materi/it/arsitektur',      icon: 'it', title: 'Arsitektur Komputer',         desc: 'Segera hadir' },
+        { href: '/materi/it/teori-komputasi', icon: 'it', title: 'Teori Komputasi',             desc: 'Apa yang bisa dan tidak bisa dihitung komputer' },
+        { href: '/materi/it/os',              icon: 'it', title: 'Sistem Operasi',              desc: 'Segera hadir' },
+      ])}`,
+  },
+  '/materi/it/algoritma':  { title: 'Algoritma dan Struktur Data', render: () => stub('Algoritma dan Struktur Data') },
+  '/materi/it/arsitektur': { title: 'Arsitektur Komputer',         render: () => stub('Arsitektur Komputer') },
+  '/materi/it/os':         { title: 'Sistem Operasi',              render: () => stub('Sistem Operasi') },
+
+  '/materi/it/teori-komputasi': {
+    title: 'Teori Komputasi',
+    render: () => `
+      <h1>Teori Komputasi</h1>
+      <p class="lead">Cabang ilmu yang bertanya dua hal: masalah apa yang bisa diselesaikan komputer, dan seberapa cepat. Jawabannya dicari lewat model matematis, bukan mesin asli.</p>
+      <h2>Sub-topik</h2>
+      ${grid([
+        { href: '/materi/it/teori-komputasi/automata',      icon: 'book', title: 'Teori Bahasa dan Automata', desc: 'Hierarki Chomsky, DFA, NFA, regex' },
+        { href: '/materi/it/teori-komputasi/kompleksitas',  icon: 'book', title: 'Kompleksitas',              desc: 'Segera hadir' },
+        { href: '/materi/it/teori-komputasi/decidability',  icon: 'book', title: 'Decidability',              desc: 'Segera hadir' },
+      ])}`,
+  },
+  '/materi/it/teori-komputasi/kompleksitas': { title: 'Kompleksitas', render: () => stub('Kompleksitas') },
+  '/materi/it/teori-komputasi/decidability': { title: 'Decidability', render: () => stub('Decidability') },
+  '/materi/it/teori-komputasi/automata':     { title: 'Teori Bahasa dan Automata', render: () => ARTIKEL_CHOMSKY, init: initSimulators },
+};
