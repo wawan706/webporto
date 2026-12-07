@@ -1,6 +1,6 @@
 /* chomsky.js: artikel "Teori Bahasa & Automata" + diagram SVG.
    Tempel link YouTube (format apa saja) di bawah ini. */
-const YOUTUBE_URL = 'https://youtu.be/dtNjgu-FUgg'; // contoh: 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
+const YOUTUBE_URL = 'https://www.youtube.com/watch?v=dtNjgu-FUgg'; // contoh: 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
 
 /* ---------- Diagram ---------- */
 const LAYERS_HTML = `
