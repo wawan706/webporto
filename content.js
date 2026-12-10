@@ -36,7 +36,7 @@ const PAGES = {
       <button class="btn no-print" onclick="print()">Cetak atau simpan PDF</button>
       <h2>Pendidikan</h2>
       <div class="timeline">
-        <div><small>2022 - sekarang</small><br><b>S1 [Program Studi]</b>, [Universitas]<br>IPK [x.xx]</div>
+        <div><small>2022 - sekarang</small><br><b>S1 Teknik Informatika</b>, Universitas Hasanuddin<br>IPK [x.xx]</div>
         <div><small>2019 - 2022</small><br><b>SMA/SMK [Nama Sekolah]</b></div>
       </div>
       <h2>Keahlian teknis</h2>
@@ -55,8 +55,8 @@ const PAGES = {
       const projects = [
         { name: 'Website portofolio', cat: 'web',         desc: 'Situs statis tanpa framework.',     tech: ['HTML', 'CSS', 'JS'] },
         { name: 'Simulator DFA',      cat: 'web',         desc: 'Visualisasi automata di browser.',  tech: ['JS', 'SVG'] },
-        { name: 'Lampu lalu lintas',  cat: 'elektronika', desc: 'Rangkaian dengan gerbang logika.',  tech: ['Arduino', 'C++'] },
-        { name: 'Pelacak roket mini', cat: 'aerospace',   desc: 'Telemetri sederhana dari sensor.',  tech: ['Python', 'IMU'] },
+        { name: 'Pendeteksi suhu',  cat: 'elektronika', desc: 'Rangkaian dengan gerbang logika.',  tech: ['Arduino', 'C++'] },
+        { name: '-', cat: 'aerospace',   desc: 'Telemetri sederhana dari sensor.',  tech: ['Python', 'IMU'] },
       ];
       const filters = ['semua', 'web', 'elektronika', 'aerospace'];
       return `
