@@ -59,7 +59,7 @@ const ARTIKEL_CHOMSKY = `
 <p>Tonton ini dulu untuk gambaran singkat, lalu baca detailnya di bawah.</p>
 ${youtube(YOUTUBE_URL, 'Penjelasan sederhana 4 layer Hierarki Chomsky')}
 
-<h2>Tahap 1: Gambaran besar, komputer itu berlapis</h2>
+<h2>Gambaran besar, komputer itu berlapis</h2>
 <p>Bayangkan komputer seperti gedung bertingkat. Tiap lantai hanya peduli pada lantai di bawahnya.</p>
 <ul>
   <li><b>Listrik dan transistor:</b> saklar super kecil yang hidup (1) atau mati (0).</li>
@@ -70,12 +70,12 @@ ${youtube(YOUTUBE_URL, 'Penjelasan sederhana 4 layer Hierarki Chomsky')}
 </ul>
 ${LAYERS_HTML}
 
-<h2>Tahap 2: Kenapa butuh mesin abstrak?</h2>
+<h2>Kenapa butuh mesin abstrak?</h2>
 <p>Komputer asli terlalu rumit untuk dianalisis. Jadi para ilmuwan membuat <b>mesin bayangan</b> yang disebut <b>automata</b>. Contoh nyata yang mirip: pintu putar (turnstile) stasiun. Ia punya dua keadaan, <i>terkunci</i> dan <i>terbuka</i>. Koin membuatnya terbuka, dorongan membuatnya terkunci lagi. Itu sudah sebuah automata.</p>
 ${note(`<p><b>Istilah penting.</b> <b>String</b> = deretan simbol (misal <code>0110</code>). <b>Bahasa</b> = kumpulan string yang dianggap valid. <b>Automata</b> = mesin yang membaca string lalu menjawab <i>diterima</i> atau <i>ditolak</i>.</p>`)}
 <p>Jadi "mengenali pola" berarti memeriksa: apakah string ini anggota bahasa tertentu? Email valid, kata kunci pemrograman, dan nomor telepon semuanya contoh bahasa.</p>
 
-<h2>Tahap 3: Hierarki Chomsky, empat tingkat kemampuan</h2>
+<h2>Hierarki Chomsky, empat tingkat kemampuan</h2>
 <p>Tidak semua pola sama sulitnya. Noam Chomsky mengelompokkan bahasa menjadi 4 tingkat menurut <b>seberapa kuat mesin yang dibutuhkan</b>. Tingkat yang lebih dalam lebih sederhana, dan semuanya tercakup oleh tingkat di luarnya.</p>
 ${figure(DIAGRAM_CHOMSKY, 'Gambar 2. Tipe 3 ada di tengah: paling sederhana, tapi paling mudah diproses komputer.')}
 <table>
@@ -87,7 +87,7 @@ ${figure(DIAGRAM_CHOMSKY, 'Gambar 2. Tipe 3 ada di tengah: paling sederhana, tap
 </table>
 <p>Urutan ini dibaca dari tengah ke luar: makin ke luar, mesin makin kuat tetapi makin sulit dianalisis. Kita fokus ke <b>Tipe 3</b> karena paling mudah dipahami dan paling sering dipakai.</p>
 
-<h2>Tahap 4: Tipe 3, bahasa reguler</h2>
+<h2>Tipe 3, bahasa reguler</h2>
 <p>Mesin Tipe 3 tidak punya catatan sama sekali. Ia hanya tahu <i>"sekarang aku di posisi mana"</i>. Meski sederhana, ada <b>tiga cara</b> menuliskan bahasa yang sama, dan ketiganya setara.</p>
 <p>Contoh yang kita pakai terus: <b>string biner yang berakhiran 01</b>. Contoh diterima: <code>01</code>, <code>1101</code>. Contoh ditolak: <code>0110</code>, <code>10</code>.</p>
 

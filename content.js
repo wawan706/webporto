@@ -36,11 +36,11 @@ const PAGES = {
       <button class="btn no-print" onclick="print()">Cetak atau simpan PDF</button>
       <h2>Pendidikan</h2>
       <div class="timeline">
-        <div><small>2022 - sekarang</small><br><b>S1 Teknik Informatika</b>, Universitas Hasanuddin<br>IPK [x.xx]</div>
-        <div><small>2019 - 2022</small><br><b>SMA/SMK [Nama Sekolah]</b></div>
+        <div><small>2025 - sekarang</small><br><b>S1 Teknik Informatika</b>, Universitas Hasanuddin<br>IPK [x.xx]</div>
+        <div><small>2022 - 2025</small><br><b>SMAN 11 Pangkep</b></div>
       </div>
       <h2>Keahlian teknis</h2>
-      <p>${badges(['HTML/CSS', 'JavaScript', 'Python', 'C/C++', 'Git', 'Rangkaian digital'])}</p>
+      <p>${badges(['Java', 'Python', 'C++'])}</p>
       <h2>Pengalaman dan organisasi</h2>
       <div class="timeline">
         <div><small>2023 - 2024</small><br><b>[Jabatan]</b>, [Organisasi]<br>Peran dan hasil singkat.</div>
@@ -104,10 +104,13 @@ const PAGES = {
     render: () => `
       <h1>IT</h1><p class="lead">Sub-bidang yang sedang saya catat.</p>
       ${grid([
-        { href: '/materi/it/algoritma',       icon: 'it', title: 'Algoritma dan Struktur Data', desc: 'Segera hadir' },
-        { href: '/materi/it/arsitektur',      icon: 'it', title: 'Arsitektur Komputer',         desc: 'Segera hadir' },
-        { href: '/materi/it/teori-komputasi', icon: 'it', title: 'Teori Komputasi',             desc: 'Apa yang bisa dan tidak bisa dihitung komputer' },
+        { href: '/materi/it/basic',       icon: 'it', title: 'Dasar Pemrograman Komputer', desc: 'Segera hadir' },
+        { href: '/materi/it/dsa',       icon: 'it', title: 'Algoritma dan Struktur Data', desc: 'Segera hadir' },
+        { href: '/materi/it/arsiokom',      icon: 'it', title: 'Arsitektur dan Organisasi Komputer',         desc: 'Segera hadir' },
+        { href: '/materi/it/computation-theory', icon: 'it', title: 'Teori Komputasi',             desc: 'Apa yang bisa dan tidak bisa dihitung komputer' },
         { href: '/materi/it/os',              icon: 'it', title: 'Sistem Operasi',              desc: 'Segera hadir' },
+        { href: '/materi/it/network',              icon: 'it', title: 'Jaringan Komputer',              desc: 'Segera hadir' },
+        { href: '/materi/it/database',              icon: 'it', title: 'Basis Data',              desc: 'Segera hadir' },
       ])}`,
   },
   '/materi/it/algoritma':  { title: 'Algoritma dan Struktur Data', render: () => stub('Algoritma dan Struktur Data') },
@@ -122,8 +125,9 @@ const PAGES = {
       <h2>Sub-topik</h2>
       ${grid([
         { href: '/materi/it/teori-komputasi/automata',      icon: 'book', title: 'Teori Bahasa dan Automata', desc: 'Hierarki Chomsky, DFA, NFA, regex' },
-        { href: '/materi/it/teori-komputasi/kompleksitas',  icon: 'book', title: 'Kompleksitas',              desc: 'Segera hadir' },
-        { href: '/materi/it/teori-komputasi/decidability',  icon: 'book', title: 'Decidability',              desc: 'Segera hadir' },
+        { href: '/materi/it/teori-komputasi/complexity',  icon: 'book', title: 'Kompleksitas',              desc: 'Segera hadir' },
+        { href: '/materi/it/teori-komputasi/computability',  icon: 'book', title: 'Komputabilitas',              desc: 'Segera hadir' },
+        { href: '/materi/it/teori-komputasi/numericalcomputation',  icon: 'book', title: 'Teori Komputasi Numerik',              desc: 'Segera hadir' },
       ])}`,
   },
   '/materi/it/teori-komputasi/kompleksitas': { title: 'Kompleksitas', render: () => stub('Kompleksitas') },
