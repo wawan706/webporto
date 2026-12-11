@@ -113,9 +113,37 @@ const PAGES = {
         { href: '/materi/it/database',              icon: 'it', title: 'Basis Data',              desc: 'Segera hadir' },
       ])}`,
   },
-  '/materi/it/algoritma':  { title: 'Algoritma dan Struktur Data', render: () => stub('Algoritma dan Struktur Data') },
-  '/materi/it/arsitektur': { title: 'Arsitektur Komputer',         render: () => stub('Arsitektur Komputer') },
-  '/materi/it/os':         { title: 'Sistem Operasi',              render: () => stub('Sistem Operasi') },
+
+  
+  '/materi/it/basic':  { 
+    title: 'Algoritma dan Struktur Data', 
+    render: () => stub('Algoritma dan Struktur Data') },
+
+
+  '/materi/it/dsa':  { 
+    title: 'Algoritma dan Struktur Data', 
+    render: () => stub('Algoritma dan Struktur Data') },
+
+
+  '/materi/it/arsiokom': { 
+    title: 'Arsitektur Komputer',         
+    render: () => stub('Arsitektur Komputer') },
+
+
+  '/materi/it/os': { 
+    title: 'Sistem Operasi',              
+    render: () => stub('Sistem Operasi') },
+
+
+  '/materi/it/network': { 
+    title: 'Jaringan Komputer',              
+    render: () => stub('Sistem Operasi') },
+
+
+  '/materi/it/database': { 
+    title: 'Basis Data',              
+    render: () => stub('Sistem Operasi') },
+
 
   '/materi/it/teori-komputasi': {
     title: 'Teori Komputasi',
