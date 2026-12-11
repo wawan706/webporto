@@ -34,7 +34,8 @@ pre{font:.9rem/1.6 var(--mono);background:var(--surface);border:1px solid var(--
 /* ========== Header & breadcrumb ========== */
 .top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
   padding:.8rem 1.25rem;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--border)}
-.brand{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none}.brand span{color:var(--accent)}
+.brand{display:inline-flex;align-items:center;gap:.45rem;font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none}.brand span{color:var(--accent)}
+.brand-mark{width:1.55rem;height:1.55rem;flex:none;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round}
 .top nav a{color:var(--muted);text-decoration:none;margin-left:1.2rem;font-weight:500}
 .top nav a:hover{color:var(--text)}
 .crumb{max-width:920px;margin:0 auto;padding:1rem 1.25rem 0;font-size:.9rem;color:var(--muted)}
@@ -81,9 +82,14 @@ th{background:var(--surface-2);color:var(--text)} td{color:var(--muted)}
 .timeline>div{position:relative;margin-bottom:1.5rem}
 .timeline>div::before{content:"";position:absolute;left:-1.95rem;top:.55rem;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--soft)}
 .timeline small{color:var(--accent);font-weight:600}
-.foot{text-align:center;padding:2rem 1rem;color:var(--muted);font-size:.85rem}
+.foot{display:flex;justify-content:center;align-items:center;gap:1.25rem;flex-wrap:wrap;padding:2rem 1rem;color:var(--muted);font-size:.85rem}
+.foot-socials{display:flex;align-items:center;gap:1rem}
+.foot-socials a{display:inline-flex;align-items:center;gap:.4rem;color:var(--muted);text-decoration:none}
+.foot-socials a:hover{color:var(--accent)}
+.foot-socials svg{width:1.2rem;height:1.2rem;flex:none}
 
 @media (max-width:720px){.hero{grid-template-columns:1fr}.top nav a{margin-left:.8rem}}
+@media (max-width:620px){.foot{flex-direction:column;gap:.75rem}.foot-socials{flex-wrap:wrap;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
   body{background:#fff}.top,.crumb,.foot,.no-print{display:none}
