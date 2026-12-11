@@ -2,6 +2,7 @@
 const appEl = document.getElementById('app');
 const crumbEl = document.getElementById('crumb');
 const NOT_FOUND = { title: '404', render: () => '<h1>Halaman tidak ditemukan</h1><p><a href="#/">Kembali ke beranda</a></p>' };
+let currentPage = null;
 
 function buildBreadcrumb(segments) {
   let path = '';
@@ -19,11 +20,15 @@ function renderRoute() {
   const page = PAGES[path] || NOT_FOUND;
   const segments = path.split('/').filter(Boolean);
 
+  if (currentPage && currentPage.cleanup) currentPage.cleanup();
+
   // Warna aksen mengikuti bidang materi (it / elektronika / aerospace)
-  document.body.dataset.a = segments[0] === 'materi' ? segments[1] || '' : '';
+  const materiIndex = segments.indexOf('materi');
+  document.body.dataset.a = materiIndex >= 0 ? segments[materiIndex + 1] || '' : '';
 
   crumbEl.innerHTML = path ? buildBreadcrumb(segments) : '';
   appEl.innerHTML = page.render();
+  currentPage = page;
   if (page.init) page.init();
 
   document.title = (path ? page.title + ' | ' : '') + 'Portofolio';

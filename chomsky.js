@@ -1,4 +1,4 @@
-/* chomsky.js: artikel "Teori Bahasa & Automata" + diagram SVG.
+/* chomsky.js: halaman hub "Teori Bahasa dan Automata".
    Tempel link YouTube (format apa saja) di bawah ini. */
 const YOUTUBE_URL = 'https://www.youtube.com/watch?v=dtNjgu-FUgg'; // contoh: 'https://www.youtube.com/watch?v=XXXXXXXXXXX'
 
@@ -20,40 +20,41 @@ const LAYERS_HTML = `
 </figure>`;
 
 const DIAGRAM_CHOMSKY = `
-<svg viewBox="0 0 560 300" role="img" aria-label="Empat lingkaran konsentris Hierarki Chomsky">
-  <g transform="translate(150 150)">
-    <circle r="140" fill="color-mix(in srgb,var(--accent) 6%,transparent)" stroke="var(--border)"/>
-    <circle r="105" fill="color-mix(in srgb,var(--accent) 12%,transparent)" stroke="var(--border)"/>
-    <circle r="70"  fill="color-mix(in srgb,var(--accent) 22%,transparent)" stroke="var(--border)"/>
-    <circle r="36"  fill="color-mix(in srgb,var(--accent) 45%,transparent)" stroke="var(--accent)" stroke-width="2"/>
-    <text y="-122" text-anchor="middle">Tipe 0</text><text y="-87" text-anchor="middle">Tipe 1</text>
-    <text y="-52" text-anchor="middle">Tipe 2</text><text y="4" text-anchor="middle">Tipe 3</text>
-  </g>
-  <text x="330" y="68"><tspan font-weight="700">Tipe 0</tspan>: paling bebas (Mesin Turing)</text>
-  <text x="330" y="118"><tspan font-weight="700">Tipe 1</tspan>: sensitif konteks</text>
-  <text x="330" y="168"><tspan font-weight="700">Tipe 2</tspan>: bebas konteks (tumpukan)</text>
-  <text x="330" y="218"><tspan font-weight="700">Tipe 3</tspan>: reguler (tanpa memori)</text>
-</svg>`;
+<div class="hier" role="group" aria-label="Peta interaktif Hierarki Chomsky">
+  <div class="grid">
+    <svg viewBox="0 0 340 340" role="group" aria-label="Empat lingkaran konsentris Hierarki Chomsky">
+      <a href="#/materi/it/teori-komputasi/automata/tipe0" role="link" tabindex="0" aria-label="Buka materi Tipe 0, tanpa batasan" data-type="tipe0" class="soon">
+        <circle cx="170" cy="170" r="145" fill="color-mix(in srgb,var(--accent) 6%,transparent)" stroke="var(--border)"/>
+        <text class="hier-label" x="170" y="40" text-anchor="middle" fill="var(--text)">Tipe 0</text>
+        <text class="hier-status" x="170" y="54" text-anchor="middle" fill="var(--muted)">segera hadir</text>
+      </a>
+      <a href="#/materi/it/teori-komputasi/automata/tipe1" role="link" tabindex="0" aria-label="Buka materi Tipe 1, sensitif konteks" data-type="tipe1" class="soon">
+        <circle cx="170" cy="170" r="110" fill="color-mix(in srgb,var(--accent) 12%,transparent)" stroke="var(--border)"/>
+        <text class="hier-label" x="170" y="77" text-anchor="middle" fill="var(--text)">Tipe 1</text>
+        <text class="hier-status" x="170" y="91" text-anchor="middle" fill="var(--muted)">segera hadir</text>
+      </a>
+      <a href="#/materi/it/teori-komputasi/automata/tipe2" role="link" tabindex="0" aria-label="Buka materi Tipe 2, bahasa bebas konteks" data-type="tipe2">
+        <circle cx="170" cy="170" r="75" fill="color-mix(in srgb,var(--accent) 22%,transparent)" stroke="var(--border)"/>
+        <text class="hier-label" x="170" y="119" text-anchor="middle" fill="var(--text)">Tipe 2</text>
+      </a>
+      <a href="#/materi/it/teori-komputasi/automata/tipe3" role="link" tabindex="0" aria-label="Buka materi Tipe 3, bahasa reguler" data-type="tipe3">
+        <circle cx="170" cy="170" r="40" fill="color-mix(in srgb,var(--accent) 45%,transparent)" stroke="var(--accent)" stroke-width="2"/>
+        <text class="hier-label" x="170" y="174" text-anchor="middle" fill="var(--text)">Tipe 3</text>
+      </a>
+    </svg>
+    <nav aria-label="Daftar materi Hierarki Chomsky">
+      <a class="card hier-link soon" href="#/materi/it/teori-komputasi/automata/tipe0" data-type="tipe0"><span class="hier-label"><b>Tipe 0: Tanpa batasan</b><br><small class="hier-status">segera hadir</small></span></a>
+      <a class="card hier-link soon" href="#/materi/it/teori-komputasi/automata/tipe1" data-type="tipe1"><span class="hier-label"><b>Tipe 1: Sensitif konteks</b><br><small class="hier-status">segera hadir</small></span></a>
+      <a class="card hier-link" href="#/materi/it/teori-komputasi/automata/tipe2" data-type="tipe2"><span class="hier-label"><b>Tipe 2: Bebas konteks</b><br><small class="hier-status">Sudah ada materi</small></span></a>
+      <a class="card hier-link" href="#/materi/it/teori-komputasi/automata/tipe3" data-type="tipe3"><span class="hier-label"><b>Tipe 3: Bahasa reguler</b><br><small class="hier-status">Sudah ada materi</small></span></a>
+    </nav>
+  </div>
+</div>`;
 
-const DIAGRAM_DFA = `
-<svg viewBox="0 0 440 200" role="img" aria-label="DFA untuk string biner berakhiran 01">
-  <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--muted)"/></marker></defs>
-  <path class="line" d="M8 80h42" marker-end="url(#ar)"/>
-  <circle class="box" cx="80" cy="80" r="30"/><circle class="box" cx="220" cy="80" r="30"/>
-  <circle class="hot" cx="360" cy="80" r="30"/><circle class="line" cx="360" cy="80" r="24" style="stroke:var(--accent)"/>
-  <text x="72" y="85">q0</text><text x="212" y="85">q1</text><text x="352" y="85">q2</text>
-  <path class="line" d="M110 80h80" marker-end="url(#ar)"/><text x="146" y="70">0</text>
-  <path class="line" d="M250 80h80" marker-end="url(#ar)"/><text x="286" y="70">1</text>
-  <path class="line" d="M65 52C55 10 105 10 95 52" marker-end="url(#ar)"/><text x="77" y="18">1</text>
-  <path class="line" d="M205 52C195 10 245 10 235 52" marker-end="url(#ar)"/><text x="217" y="18">0</text>
-  <path class="line" d="M345 108C300 165 250 160 228 110" marker-end="url(#ar)"/><text x="288" y="166">0</text>
-  <path class="line" d="M365 110C340 192 120 196 85 110" marker-end="url(#ar)"/><text x="225" y="192">1</text>
-</svg>`;
-
-/* ---------- Artikel ---------- */
+/* ---------- Artikel hub ---------- */
 const ARTIKEL_CHOMSKY = `
 <h1>Teori Bahasa dan Automata</h1>
-<p class="lead">Cara membacanya: mulai dari "komputer itu apa", turun ke "bagaimana komputer dimodelkan", lalu ke satu jenis mesin paling sederhana. Tidak perlu hafal apa pun dulu.</p>
+<p class="lead">Ini peta besar tentang cara komputer mengenali pola. Ada empat tingkat kemampuan, dan tiap tipe punya halaman sendiri untuk dipelajari pelan-pelan.</p>
 
 <h2>Video penjelasan 4 layer Chomsky</h2>
 <p>Tonton ini dulu untuk gambaran singkat, lalu baca detailnya di bawah.</p>
@@ -77,66 +78,36 @@ ${note(`<p><b>Istilah penting.</b> <b>String</b> = deretan simbol (misal <code>0
 
 <h2>Hierarki Chomsky, empat tingkat kemampuan</h2>
 <p>Tidak semua pola sama sulitnya. Noam Chomsky mengelompokkan bahasa menjadi 4 tingkat menurut <b>seberapa kuat mesin yang dibutuhkan</b>. Tingkat yang lebih dalam lebih sederhana, dan semuanya tercakup oleh tingkat di luarnya.</p>
-${figure(DIAGRAM_CHOMSKY, 'Gambar 2. Tipe 3 ada di tengah: paling sederhana, tapi paling mudah diproses komputer.')}
+${DIAGRAM_CHOMSKY}
 <table>
   <tr><th>Tipe</th><th>Nama</th><th>Mesin</th><th>Analogi memori</th></tr>
-  <tr><td>3</td><td>Reguler</td><td>Finite automaton</td><td>Hanya ingat posisi sekarang</td></tr>
-  <tr><td>2</td><td>Bebas konteks</td><td>Pushdown</td><td>Punya tumpukan catatan</td></tr>
-  <tr><td>1</td><td>Sensitif konteks</td><td>Linear-bounded</td><td>Pita catatan terbatas</td></tr>
-  <tr><td>0</td><td>Tanpa batasan</td><td>Mesin Turing</td><td>Pita catatan tak terbatas</td></tr>
+  <tr><td><a href="#/materi/it/teori-komputasi/automata/tipe3" aria-label="Buka materi Tipe 3, bahasa reguler">Tipe 3</a></td><td>Reguler</td><td>Finite automaton</td><td>Hanya ingat posisi sekarang</td></tr>
+  <tr><td><a href="#/materi/it/teori-komputasi/automata/tipe2" aria-label="Buka materi Tipe 2, bahasa bebas konteks">Tipe 2</a></td><td>Bebas konteks</td><td>Pushdown</td><td>Punya tumpukan catatan</td></tr>
+  <tr><td><a href="#/materi/it/teori-komputasi/automata/tipe1" aria-label="Buka materi Tipe 1, sensitif konteks">Tipe 1</a></td><td>Sensitif konteks</td><td>Linear-bounded</td><td>Pita catatan terbatas</td></tr>
+  <tr><td><a href="#/materi/it/teori-komputasi/automata/tipe0" aria-label="Buka materi Tipe 0, tanpa batasan">Tipe 0</a></td><td>Tanpa batasan</td><td>Mesin Turing</td><td>Pita catatan tak terbatas</td></tr>
 </table>
-<p>Urutan ini dibaca dari tengah ke luar: makin ke luar, mesin makin kuat tetapi makin sulit dianalisis. Kita fokus ke <b>Tipe 3</b> karena paling mudah dipahami dan paling sering dipakai.</p>
+<p>Klik lingkaran untuk membuka materinya. Daftar tautan di samping juga bisa dipakai, terutama di layar HP.</p>
+<p>Urutan ini dibaca dari dalam ke luar: makin ke luar, mesin makin kuat tetapi makin sulit dianalisis. Mulai dari Tipe 3 untuk melihat contoh paling sederhana.</p>
 
-<h2>Tipe 3, bahasa reguler</h2>
-<p>Mesin Tipe 3 tidak punya catatan sama sekali. Ia hanya tahu <i>"sekarang aku di posisi mana"</i>. Meski sederhana, ada <b>tiga cara</b> menuliskan bahasa yang sama, dan ketiganya setara.</p>
-<p>Contoh yang kita pakai terus: <b>string biner yang berakhiran 01</b>. Contoh diterima: <code>01</code>, <code>1101</code>. Contoh ditolak: <code>0110</code>, <code>10</code>.</p>
+<h2>Pemanfaatan pengetahuan teori bahasa dan automata</h2>
+<p>Teori ini bukan hanya untuk ujian. Teori ini dipakai di compiler, pencarian teks, rangkaian digital, game dan robot, serta keamanan jaringan.</p>
+<div id="hub-app-grid"></div>
+<p><a class="btn ghost" href="#/materi/it/teori-komputasi/automata/pemanfaatan">Lihat semua penerapan</a></p>`;
 
-<h3>Cara 1: Regular Expression (regex), paling ringkas</h3>
-<pre>(0|1)*01</pre>
-<p>Dibaca: <code>(0|1)*</code> = "boleh 0 atau 1, diulang berapa kali pun", lalu diikuti <code>01</code>. Persis maksud "berakhiran 01".</p>
+function initHub() {
+  const appGridContainer = document.getElementById('hub-app-grid');
+  if (appGridContainer) appGridContainer.innerHTML = appGrid();
+  const links = [...document.querySelectorAll('.hier [data-type]')];
+  const updateType = (type) => {
+    const active = links.some((link) =>
+      link.dataset.type === type && (link.matches(':hover') || link === document.activeElement));
+    links.filter((link) => link.dataset.type === type)
+      .forEach((link) => link.classList.toggle('on', active));
+  };
 
-<h3>Cara 2: Regular Grammar, aturan pembentuk string</h3>
-<p>Tata bahasa ditulis sebagai G = (V, Σ, R, S):</p>
-<ul>
-  <li><b>V</b> = variabel (penanda sementara), misal S dan A</li>
-  <li><b>Σ</b> = simbol akhir yang boleh muncul, di sini {0, 1}</li>
-  <li><b>R</b> = aturan produksi (cara mengganti variabel)</li>
-  <li><b>S</b> = variabel awal</li>
-</ul>
-<p>Aturan harus berbentuk <b>right-linear</b> (variabel hanya di ujung kanan: <code>A → wB</code> atau <code>A → w</code>) atau <b>left-linear</b> (variabel di ujung kiri: <code>A → Bw</code>). Keduanya sama kuat, tetapi tidak boleh dicampur.</p>
-<pre>S → 0S | 1S | 0A
-A → 1</pre>
-<p>Cara membuat <code>1101</code> dari S (disebut derivasi):</p>
-<pre>S ⇒ 1S ⇒ 11S ⇒ 110A ⇒ 1101</pre>
-
-<h3>Cara 3: DFA, mesin yang membaca string</h3>
-<p>DFA (Deterministic Finite Automaton) seperti papan permainan: ada lingkaran-lingkaran (state) dan satu bidak. Bidak mulai di q0, lalu bergerak mengikuti tiap simbol. Kalau berhenti di lingkaran ganda (state akhir), string <b>diterima</b>.</p>
-${figure(DIAGRAM_DFA, 'Gambar 3. DFA untuk "berakhiran 01". Panah masuk = awal, lingkaran ganda = state akhir.')}
-<p>Arti tiap state: <b>q0</b> = belum melihat apa-apa yang berguna, <b>q1</b> = baru saja membaca 0, <b>q2</b> = baru saja membaca 01 (sukses). Aturan geraknya ditulis sebagai tabel transisi:</p>
-<table>
-  <tr><th>State</th><th>baca 0</th><th>baca 1</th></tr>
-  <tr><td>→ q0</td><td>q1</td><td>q0</td></tr>
-  <tr><td>q1</td><td>q1</td><td>q2</td></tr>
-  <tr><td>* q2</td><td>q1</td><td>q0</td></tr>
-</table>
-<p>Uji langkah demi langkah:</p>
-<ol class="steps">
-  <li><b>"1101"</b><br><code>q0 -1→ q0 -1→ q0 -0→ q1 -1→ q2</code><br>Berhenti di q2 (state akhir), jadi <b>diterima</b>.</li>
-  <li><b>"0110"</b><br><code>q0 -0→ q1 -1→ q2 -1→ q0 -0→ q1</code><br>Berhenti di q1 (bukan state akhir), jadi <b>ditolak</b>.</li>
-</ol>
-
-${SIM_HTML}
-
-<h3>DFA vs NFA</h3>
-<p><b>NFA</b> mirip DFA, tetapi boleh punya pilihan ganda dari satu state (seolah "mencoba semua jalur sekaligus"). Terlihat lebih sakti, namun setiap NFA bisa diubah menjadi DFA. Jadi kemampuannya sama. NFA biasanya lebih mudah digambar, DFA lebih mudah dijalankan komputer.</p>
-${note(`<p><b>Intinya (Teorema Kleene):</b> regex, regular grammar, DFA, dan NFA adalah empat cara berbeda menulis bahasa reguler yang sama.</p>`)}
-
-<h3>Dipakai di mana?</h3>
-<ul>
-  <li><b>Compiler:</b> tahap <i>lexical analyzer</i> memecah kode menjadi token (nama variabel, angka, kata kunci) memakai regex yang dijalankan sebagai DFA.</li>
-  <li><b>Pencarian teks:</b> <code>grep</code>, fitur Find di editor, dan validasi form (email, nomor telepon).</li>
-  <li><b>Protokol jaringan sederhana:</b> status koneksi (menunggu → terhubung → selesai) dimodelkan sebagai mesin state.</li>
-</ul>
-
-<h3>Batas Tipe 3</h3>
-<p>Karena tidak punya catatan, DFA tidak bisa menghitung. Pola seperti "jumlah 0 sama dengan jumlah 1" (<code>0ⁿ1ⁿ</code>) tidak bisa dikenali. Untuk itu dibutuhkan tumpukan, yaitu mesin Tipe 2. Di situlah materi berikutnya dimulai.</p>`;
+  links.forEach((link) => {
+    ['mouseenter', 'mouseleave', 'focus', 'blur'].forEach((eventName) => {
+      link.addEventListener(eventName, () => updateType(link.dataset.type));
+    });
+  });
+}

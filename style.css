@@ -119,3 +119,88 @@ th{background:var(--surface-2);color:var(--text)} td{color:var(--muted)}
 .rule{font:600 .95rem var(--mono);padding:.5rem 1rem;border-radius:10px;border:1px solid var(--accent);background:var(--soft);color:var(--text);cursor:pointer}
 .rule:hover:not(:disabled){background:var(--accent);color:#fff}
 @media (max-width:620px){.sim-cols{grid-template-columns:1fr}}
+
+/* ========== Materi automata & penerapan ========== */
+:root{--ok:#34d399;--bad:#fb7185}
+@media (prefers-color-scheme:light){:root{--ok:#047857;--bad:#be123c}}
+
+.hier{margin:1.2rem 0;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow-x:auto}
+.hier svg{display:block;width:100%;height:auto;min-width:320px}
+.hier a,.hier [role=link]{cursor:pointer}
+.hier a circle,.hier [role=link] circle{fill:var(--soft);stroke:var(--border);stroke-width:2;transition:fill .2s,stroke .2s,opacity .2s}
+.hier a:hover circle,.hier a:focus-visible circle,.hier [role=link]:hover circle,.hier [role=link]:focus-visible circle,
+.hier a.on circle,.hier [role=link].on circle{fill:color-mix(in srgb,var(--accent) 38%,var(--surface));stroke:var(--accent)}
+.hier a:hover .hier-label,.hier a:focus-visible .hier-label,.hier [role=link]:hover .hier-label,.hier [role=link]:focus-visible .hier-label,
+.hier g:hover .hier-label,.hier g:focus-within .hier-label,.hier .on .hier-label,.hier a:hover+ .hier-label,.hier a:focus-visible+ .hier-label{fill:var(--accent);color:var(--accent);font-weight:700}
+.hier .hier-label{transition:fill .2s,color .2s}
+.hier .soon{opacity:.62}
+.hier .soon .hier-status{font-size:.78em;color:var(--muted)}
+.hier .soon .hier-status::before{content:"segera hadir"}
+
+.app-card{position:relative;overflow:hidden}
+.app-card .app-illustration{display:grid;place-items:center;min-height:8rem;margin:-.35rem -.35rem .8rem;padding:.8rem;border-radius:12px;background:var(--surface-2)}
+.app-card .app-illustration svg{display:block;width:100%;max-height:10rem}
+.app-card.featured{grid-column:1 / -1;border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--accent),var(--accent-2)) border-box;box-shadow:0 12px 32px -18px var(--accent)}
+.app-card.featured:hover{box-shadow:0 16px 38px -14px var(--accent)}
+.tag-top{position:absolute;z-index:1;top:.75rem;right:.75rem;display:inline-block;padding:.35rem .75rem;border-radius:99px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;font-size:.78rem;font-weight:800;line-height:1.3;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 35%,transparent);animation:tag-pulse 2.8s ease-in-out infinite}
+@keyframes tag-pulse{50%{box-shadow:0 4px 18px color-mix(in srgb,var(--accent) 55%,transparent)}}
+@media (prefers-reduced-motion:reduce){.tag-top{animation:none}}
+
+.demo{margin:1.2rem 0 2rem;padding:1.2rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.token{display:inline-flex;align-items:center;margin:.15rem;padding:.18rem .55rem;border:1px solid var(--border);border-radius:99px;background:var(--surface-2);font:.86rem var(--mono);color:var(--text)}
+.token.keyword{border-color:color-mix(in srgb,var(--accent) 45%,var(--border));background:var(--soft);color:var(--accent)}
+.token.identifier{color:var(--text)}
+.token.number{border-color:color-mix(in srgb,var(--ok) 45%,var(--border));background:color-mix(in srgb,var(--ok) 12%,transparent);color:var(--ok)}
+.token.operator{border-color:color-mix(in srgb,var(--accent-2) 45%,var(--border));background:color-mix(in srgb,var(--accent-2) 12%,transparent);color:var(--accent-2)}
+.token.punct{color:var(--muted)}
+.stack-vis{display:flex;flex-direction:column-reverse;align-items:center;gap:.4rem;width:min(100%,18rem);min-height:5rem;margin:1rem auto;padding:.6rem;border:1px dashed var(--border);border-top:0;border-radius:0 0 12px 12px}
+.stack-vis>*{width:100%;padding:.45rem .7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);text-align:center;font-family:var(--mono);color:var(--text);transition:opacity .2s,transform .2s}
+.stack-vis>.on{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.stack-vis>.enter{animation:stack-in .2s ease-out}
+.stack-vis>.leave{opacity:0;transform:translateY(-.5rem)}
+@keyframes stack-in{from{opacity:0;transform:translateY(.5rem)}to{opacity:1;transform:translateY(0)}}
+.state-node{fill:var(--surface-2);stroke:var(--border);stroke-width:2;transition:fill .2s,stroke .2s}
+.state-node.on{fill:color-mix(in srgb,var(--accent) 30%,var(--surface));stroke:var(--accent);stroke-width:3}
+.pkt{display:inline-flex;align-items:center;justify-content:center;min-width:3.5rem;min-height:2.5rem;margin:.25rem;padding:.45rem .7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);font:.88rem var(--mono);color:var(--text);overflow-wrap:anywhere}
+.ok,.bad{font-weight:700}
+.ok{color:var(--ok)}
+.bad{color:var(--bad)}
+.ok::before{content:"Valid: "}
+.bad::before{content:"Tidak valid: "}
+
+@media (max-width:620px){
+  .hier{margin:1rem -.25rem;padding:.7rem}
+  .app-card.featured{grid-column:auto}
+  .app-card .app-illustration{min-height:6rem}
+  .tag-top{top:.55rem;right:.55rem;max-width:calc(100% - 1.1rem);font-size:.72rem}
+  .demo{padding:.85rem}
+  .token{font-size:.8rem}
+  .stack-vis{width:100%}
+  .pkt{min-width:0;max-width:100%}
+}
+@media print{
+  .hier,.demo,.app-card,.app-card .app-illustration{background:var(--surface)!important;box-shadow:none!important}
+  .hier{overflow:visible}
+  .hier svg{min-width:0}
+  .app-card.featured{grid-column:1 / -1;border:1px solid var(--border)}
+  .tag-top{position:static;animation:none;box-shadow:none}
+  .stack-vis,.pkt,.token{break-inside:avoid}
+}
+
+/* Kartu penerapan yang dibuat oleh card() */
+.card .art{display:grid;place-items:center;min-height:8rem;margin:-.35rem -.35rem .8rem;padding:.8rem;border-radius:12px;background:var(--surface-2)}
+.card .art svg{display:block;width:100%;max-height:8rem}
+.card.featured{position:relative;grid-column:1 / -1;border:1px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(135deg,var(--accent),var(--accent-2)) border-box;box-shadow:0 12px 32px -18px var(--accent)}
+a.card.featured:hover{border-color:transparent;box-shadow:0 16px 38px -14px var(--accent)}
+.hier .grid{grid-template-columns:minmax(320px,.95fr) minmax(280px,1.05fr);gap:2rem;align-items:center}
+.hier nav{display:grid;gap:.65rem}
+.hier .hier-link{margin:0}
+.hier .hier-status{font-size:.78em;color:var(--muted)}
+.hier .soon .hier-status::before{content:none}
+
+@media (max-width:620px){.card.featured{grid-column:auto}}
+@media (max-width:720px){.hier .grid{grid-template-columns:1fr;gap:1rem}}
+@media print{
+  .card.featured{grid-column:1 / -1;background:var(--surface)!important;box-shadow:none!important;border-color:var(--border)}
+  .card .art{background:var(--surface)!important}
+}

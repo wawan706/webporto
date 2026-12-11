@@ -114,35 +114,12 @@ const PAGES = {
       ])}`,
   },
 
-  
-  '/materi/it/basic':  { 
-    title: 'Algoritma dan Struktur Data', 
-    render: () => stub('Algoritma dan Struktur Data') },
-
-
-  '/materi/it/dsa':  { 
-    title: 'Algoritma dan Struktur Data', 
-    render: () => stub('Algoritma dan Struktur Data') },
-
-
-  '/materi/it/arsiokom': { 
-    title: 'Arsitektur Komputer',         
-    render: () => stub('Arsitektur Komputer') },
-
-
-  '/materi/it/os': { 
-    title: 'Sistem Operasi',              
-    render: () => stub('Sistem Operasi') },
-
-
-  '/materi/it/network': { 
-    title: 'Jaringan Komputer',              
-    render: () => stub('Sistem Operasi') },
-
-
-  '/materi/it/database': { 
-    title: 'Basis Data',              
-    render: () => stub('Sistem Operasi') },
+  '/materi/it/basic':    { title: 'Dasar Pemrograman Komputer', render: () => stub('Dasar Pemrograman Komputer') },
+  '/materi/it/dsa':      { title: 'Algoritma dan Struktur Data', render: () => stub('Algoritma dan Struktur Data') },
+  '/materi/it/arsiokom': { title: 'Arsitektur Komputer',         render: () => stub('Arsitektur Komputer') },
+  '/materi/it/os':       { title: 'Sistem Operasi',              render: () => stub('Sistem Operasi') },
+  '/materi/it/network':  { title: 'Jaringan Komputer',            render: () => stub('Jaringan Komputer') },
+  '/materi/it/database': { title: 'Basis Data',                   render: () => stub('Basis Data') },
 
 
   '/materi/it/teori-komputasi': {
@@ -152,13 +129,77 @@ const PAGES = {
       <p class="lead">Cabang ilmu yang bertanya dua hal: masalah apa yang bisa diselesaikan komputer, dan seberapa cepat. Jawabannya dicari lewat model matematis, bukan mesin asli.</p>
       <h2>Sub-topik</h2>
       ${grid([
-        { href: '/materi/it/teori-komputasi/automata',      icon: 'book', title: 'Teori Bahasa dan Automata', desc: 'Hierarki Chomsky, DFA, NFA, regex' },
-        { href: '/materi/it/teori-komputasi/complexity',  icon: 'book', title: 'Kompleksitas',              desc: 'Segera hadir' },
-        { href: '/materi/it/teori-komputasi/computability',  icon: 'book', title: 'Komputabilitas',              desc: 'Segera hadir' },
-        { href: '/materi/it/teori-komputasi/numericalcomputation',  icon: 'book', title: 'Teori Komputasi Numerik',              desc: 'Segera hadir' },
+        { href: '/materi/it/teori-komputasi/automata',           icon: 'book', title: 'Teori Bahasa dan Automata', desc: 'Hierarki Chomsky interaktif, Tipe 3 sampai Tipe 0, dan pemanfaatannya' },
+        { href: '/materi/it/teori-komputasi/complexity',          icon: 'book', title: 'Kompleksitas',              desc: 'Segera hadir' },
+        { href: '/materi/it/teori-komputasi/computability',       icon: 'book', title: 'Komputabilitas',             desc: 'Segera hadir' },
+        { href: '/materi/it/teori-komputasi/numericalcomputation',icon: 'book', title: 'Teori Komputasi Numerik',   desc: 'Segera hadir' },
       ])}`,
   },
-  '/materi/it/teori-komputasi/kompleksitas': { title: 'Kompleksitas', render: () => stub('Kompleksitas') },
-  '/materi/it/teori-komputasi/decidability': { title: 'Decidability', render: () => stub('Decidability') },
-  '/materi/it/teori-komputasi/automata':     { title: 'Teori Bahasa dan Automata', render: () => ARTIKEL_CHOMSKY, init: initSimulators },
+  '/materi/it/teori-komputasi/complexity':           { title: 'Kompleksitas',              render: () => stub('Kompleksitas') },
+  '/materi/it/teori-komputasi/computability':        { title: 'Komputabilitas',             render: () => stub('Komputabilitas') },
+  '/materi/it/teori-komputasi/numericalcomputation': { title: 'Teori Komputasi Numerik',    render: () => stub('Teori Komputasi Numerik') },
+  '/materi/it/teori-komputasi/automata': {
+    title: 'Teori Bahasa dan Automata',
+    render: () => ARTIKEL_CHOMSKY,
+    init: initHub,
+  },
+  '/materi/it/teori-komputasi/automata/tipe3': {
+    title: 'Tipe 3: Bahasa Reguler',
+    render: () => ARTIKEL_TIPE3,
+    init: initSimulators,
+  },
+  '/materi/it/teori-komputasi/automata/tipe2': {
+    title: 'Tipe 2: Context Free',
+    render: () => ARTIKEL_CFG,
+    init: initCfg,
+    ...(typeof cleanupCfg === 'function' ? { cleanup: cleanupCfg } : {}),
+  },
+  '/materi/it/teori-komputasi/automata/tipe1': {
+    title: 'Tipe 1: Sensitif Konteks',
+    render: () => stub('Tipe 1: Sensitif Konteks'),
+  },
+  '/materi/it/teori-komputasi/automata/tipe0': {
+    title: 'Tipe 0: Tanpa Batasan',
+    render: () => stub('Tipe 0: Tanpa Batasan'),
+  },
+  '/materi/it/teori-komputasi/automata/pemanfaatan': {
+    title: 'Pemanfaatan',
+    render: () => ARTIKEL_PEMANFAATAN,
+  },
+  '/materi/it/teori-komputasi/automata/pemanfaatan/compiler': {
+    title: 'Compiler',
+    render: () => APP_PAGES.compiler.html,
+    init: APP_PAGES.compiler.init,
+    ...(APP_PAGES.compiler.cleanup ? { cleanup: APP_PAGES.compiler.cleanup } : {}),
+  },
+  '/materi/it/teori-komputasi/automata/pemanfaatan/regex': {
+    title: 'Regex',
+    render: () => APP_PAGES.regex.html,
+    init: APP_PAGES.regex.init,
+    ...(APP_PAGES.regex.cleanup ? { cleanup: APP_PAGES.regex.cleanup } : {}),
+  },
+  '/materi/it/teori-komputasi/automata/pemanfaatan/hardware': {
+    title: 'Hardware',
+    render: () => APP_PAGES.hardware.html,
+    init: APP_PAGES.hardware.init,
+    ...(APP_PAGES.hardware.cleanup ? { cleanup: APP_PAGES.hardware.cleanup } : {}),
+  },
+  '/materi/it/teori-komputasi/automata/pemanfaatan/ai': {
+    title: 'AI',
+    render: () => APP_PAGES.ai.html,
+    init: APP_PAGES.ai.init,
+    ...(APP_PAGES.ai.cleanup ? { cleanup: APP_PAGES.ai.cleanup } : {}),
+  },
+  '/materi/it/teori-komputasi/automata/pemanfaatan/security': {
+    title: 'Keamanan',
+    render: () => APP_PAGES.security.html,
+    init: APP_PAGES.security.init,
+    ...(APP_PAGES.security.cleanup ? { cleanup: APP_PAGES.security.cleanup } : {}),
+  },
+  '/materi/it/teori-komputasi/automata/pemanfaatan/bioinformatika': {
+    title: 'Bioinformatika',
+    render: () => APP_PAGES.bioinformatika.html,
+    init: APP_PAGES.bioinformatika.init,
+    ...(APP_PAGES.bioinformatika.cleanup ? { cleanup: APP_PAGES.bioinformatika.cleanup } : {}),
+  },
 };
