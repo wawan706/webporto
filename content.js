@@ -107,7 +107,7 @@ const PAGES = {
         { href: '/materi/it/basic',       icon: 'it', title: 'Dasar Pemrograman Komputer', desc: 'Segera hadir' },
         { href: '/materi/it/dsa',       icon: 'it', title: 'Algoritma dan Struktur Data', desc: 'Segera hadir' },
         { href: '/materi/it/arsiokom',      icon: 'it', title: 'Arsitektur dan Organisasi Komputer',         desc: 'Segera hadir' },
-        { href: '/materi/it/computation-theory', icon: 'it', title: 'Teori Komputasi',             desc: 'Apa yang bisa dan tidak bisa dihitung komputer' },
+        { href: '/materi/it/teori-komputasi', icon: 'it', title: 'Teori Komputasi',             desc: 'Apa yang bisa dan tidak bisa dihitung komputer' },
         { href: '/materi/it/os',              icon: 'it', title: 'Sistem Operasi',              desc: 'Segera hadir' },
         { href: '/materi/it/network',              icon: 'it', title: 'Jaringan Komputer',              desc: 'Segera hadir' },
         { href: '/materi/it/database',              icon: 'it', title: 'Basis Data',              desc: 'Segera hadir' },
