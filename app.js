@@ -28,6 +28,7 @@ function renderRoute() {
 
   crumbEl.innerHTML = path ? buildBreadcrumb(segments) : '';
   appEl.innerHTML = page.render();
+  appEl.classList.toggle('home-page', path === '');
   currentPage = page;
   if (page.init) page.init();
 
