@@ -12,8 +12,8 @@ const PAGES = {
       <section class="hero">
         <div>
           <h1>Halo, saya <em>Muhammad Setiawan Pratama</em></h1>
-          <p class="lead">Saya belajar bagaimana komputer bekerja, dari transistor sampai teori bahasa formal. Di sini ada CV, proyek, dan catatan belajar yang saya tulis ulang dengan bahasa sederhana.</p>
-          <p>Fokus saat ini: teori komputasi, elektronika digital, dasar aerospace.</p>
+          <p class="lead">Saya belajar bagaimana komputer bekerja, dari transistor sampai menampilkan sesuatu di layar. Di sini ada CV, proyek, dan catatan belajar yang saya tulis ulang dengan bahasa sederhana.</p>
+          <p>Fokus saat ini: Machine Learning, Low level Language, Basic Aerospace.</p>
         </div>
         <svg viewBox="0 0 320 240" fill="none" stroke="var(--accent)" stroke-width="1.6" aria-hidden="true">
           <rect x="20" y="20" width="80" height="44" rx="12" fill="var(--soft)"/><rect x="220" y="20" width="80" height="44" rx="12"/>
@@ -43,7 +43,7 @@ const PAGES = {
       <p>${badges(['Java', 'Python', 'C++'])}</p>
       <h2>Pengalaman dan organisasi</h2>
       <div class="timeline">
-        <div><small>2023 - 2024</small><br><b>[Jabatan]</b>, [Organisasi]<br>Peran dan hasil singkat.</div>
+        <div><small>2022 - 2025</small><br><b>Wakil Ketua di Tahun ke-3</b>, Klub Voli Sekolah<br>Tosser, mengatur alur permainan bola voli.</div>
       </div>
       <h2>Pencapaian</h2>
       <ul><li>[Juara, penghargaan, atau sertifikasi], [tahun]</li></ul>`,
@@ -55,8 +55,7 @@ const PAGES = {
       const projects = [
         { name: 'Website portofolio', cat: 'web',         desc: 'Situs statis tanpa framework.',     tech: ['HTML', 'CSS', 'JS'] },
         { name: 'Simulator DFA',      cat: 'web',         desc: 'Visualisasi automata di browser.',  tech: ['JS', 'SVG'] },
-        { name: 'Pendeteksi suhu',  cat: 'elektronika', desc: 'Rangkaian dengan gerbang logika.',  tech: ['Arduino', 'C++'] },
-        { name: '-', cat: 'aerospace',   desc: 'Telemetri sederhana dari sensor.',  tech: ['Python', 'IMU'] },
+        { name: 'Pendeteksi suhu',  cat: 'elektronika', desc: 'Rangkaian dengan gerbang logika.',  tech: ['Arduino IDE', 'C++'] },
       ];
       const filters = ['semua', 'web', 'elektronika', 'aerospace'];
       return `
