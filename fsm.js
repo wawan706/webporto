@@ -122,9 +122,10 @@ function renderFsm(containerId, machine) {
     const reverse = machine.transitions.some((item) => item.from === transition.to && item.to === transition.from);
     const siblings = machine.transitions.filter((item) => item.from === transition.from && item.to === transition.to);
     const siblingIndex = siblings.indexOf(transition);
-    const laneOffset = (siblingIndex - (siblings.length - 1) / 2) * 24;
-    const curveOffset = (reverse ? 34 : 0) + laneOffset;
-    const curved = reverse || siblings.length > 1;
+    const laneOffset = (siblingIndex - (siblings.length - 1) / 2) * 40;
+    const hasCurve = Number.isFinite(transition.curve);
+    const curveOffset = hasCurve ? transition.curve : (reverse ? 34 : 0) + laneOffset;
+    const curved = reverse || siblings.length > 1 || hasCurve;
     let path;
     let labelX;
     let labelY;
@@ -158,7 +159,7 @@ function renderFsm(containerId, machine) {
     return `<g class="fsm-state${active ? ' on' : ''}" data-state="${id}"><circle class="box st${active ? ' on' : ''}" cx="${state.x}" cy="${state.y}" r="${radius}"/>${finalRing}<text x="${state.x}" y="${state.y + 5}" text-anchor="middle">${id}</text><text x="${state.x}" y="${state.y + radius + 19}" text-anchor="middle">${label}</text></g>`;
   }).join('');
 
-  container.innerHTML = `<figure class="fig"><svg class="fsm-diagram" viewBox="${minX} ${minY} ${width} ${height}" role="img" aria-label="Diagram mesin state"><defs><marker id="${markerId}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--muted)"/></marker></defs>${startArrow}${transitionMarkup}${stateMarkup}</svg></figure>`;
+  container.innerHTML = `<figure class="fig fsm-figure"><svg class="fsm-diagram" viewBox="${minX} ${minY} ${width} ${height}" role="img" aria-label="Diagram mesin state"><defs><marker id="${markerId}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--muted)"/></marker></defs>${startArrow}${transitionMarkup}${stateMarkup}</svg></figure>`;
 
   const previous = fsmContainerOwners.get(container);
   if (previous) {

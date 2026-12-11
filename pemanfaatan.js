@@ -63,19 +63,23 @@ const COMPILER_HTML = `
 ${figure('<svg viewBox="0 0 760 150" role="img" aria-label="Alur source code ke pohon sintaks melalui lexer dan parser"><path class="line" d="M125 75h55M270 75h55M420 75h55M575 75h55"/><rect class="box" x="10" y="45" width="115" height="60" rx="10"/><rect class="hot" x="180" y="45" width="90" height="60" rx="10"/><rect class="box" x="325" y="45" width="95" height="60" rx="10"/><rect class="hot" x="475" y="45" width="100" height="60" rx="10"/><rect class="box" x="630" y="45" width="120" height="60" rx="10"/><text x="67" y="80" text-anchor="middle">Source code</text><text x="225" y="80" text-anchor="middle">Lexer</text><text x="372" y="80" text-anchor="middle">Token</text><text x="525" y="80" text-anchor="middle">Parser</text><text x="690" y="80" text-anchor="middle">Pohon sintaks</text><text x="225" y="125" text-anchor="middle">DFA/NFA, Tipe 3</text><text x="525" y="125" text-anchor="middle">CFG/PDA, Tipe 2</text></svg>', 'Lexer mengubah teks menjadi token, lalu parser memeriksa susunan token.') }
 <section class="demo" aria-label="Demo lexer dan parser sederhana">
   <h2>Demo: Lexer dan pemeriksa pasangan kurung</h2>
+  <p class="demo-help">Klik <strong>Jalankan lexer</strong> untuk memecah contoh kode. Setelah token muncul, klik <strong>Langkah</strong> untuk memeriksa tanda kurung satu per satu.</p>
   <label for="cmp-source">Kode contoh</label>
   <textarea id="cmp-source" rows="3" maxlength="500">if (x &gt; 10) { y = 5; }</textarea>
   <button class="btn" id="cmp-run" type="button">Jalankan lexer</button>
-  <h3>1. Lexer: token yang ditemukan</h3>
-  <div class="tape" id="cmp-tokens" aria-live="polite"></div>
-  <h3>2. Parser: periksa kurung (), {}, dan []</h3>
-  <p id="cmp-parser-input"></p>
-  <div class="stack-vis" id="cmp-stack" role="list" aria-label="Tumpukan pasangan kurung"></div>
-  <div class="sim-bar" role="group" aria-label="Kontrol parser">
-    <button class="btn" id="cmp-step" type="button" aria-label="Periksa karakter berikutnya">Langkah</button>
-    <button class="btn ghost" id="cmp-reset" type="button">Ulang</button>
+  <div id="cmp-results" hidden>
+    <h3>1. Lexer: bagian-bagian kode yang ditemukan</h3>
+    <p>Kata kunci, nama, angka, operator, dan tanda baca ditampilkan sebagai token yang berbeda.</p>
+    <div class="tape" id="cmp-tokens" aria-live="polite"></div>
+    <h3>2. Parser: periksa pasangan tanda kurung</h3>
+    <p id="cmp-parser-input"></p>
+    <div class="stack-vis" id="cmp-stack" role="list" aria-label="Tumpukan pasangan kurung"></div>
+    <div class="sim-bar" role="group" aria-label="Kontrol parser">
+      <button class="btn" id="cmp-step" type="button" aria-label="Periksa karakter berikutnya" disabled>Langkah</button>
+      <button class="btn ghost" id="cmp-reset" type="button" disabled>Ulang</button>
+    </div>
+    <p id="cmp-parser-status" aria-live="polite"></p>
   </div>
-  <p id="cmp-parser-status" aria-live="polite"></p>
 </section>`;
 
 const REGEX_HTML = `
@@ -85,6 +89,7 @@ const REGEX_HTML = `
 ${figure('<svg viewBox="0 0 620 145" role="img" aria-label="Alur pola regex ke NFA, DFA, lalu hasil cocok atau tidak"><path class="line" d="M145 70h70M315 70h70M485 70h55"/><rect class="hot" x="25" y="40" width="120" height="60" rx="12"/><circle class="box" cx="265" cy="70" r="38"/><circle class="box" cx="435" cy="70" r="38"/><rect class="box" x="540" y="40" width="70" height="60" rx="12"/><text x="85" y="75" text-anchor="middle">Regex</text><text x="265" y="75" text-anchor="middle">NFA</text><text x="435" y="75" text-anchor="middle">DFA</text><text x="575" y="66" text-anchor="middle">Cocok /</text><text x="575" y="84" text-anchor="middle">tidak</text></svg>', 'Satu pola bisa dijalankan sebagai mesin yang memeriksa teks.') }
 <section class="demo" aria-label="Demo pencarian regex dan pemrosesan bahasa">
   <h2>Demo pencocokan pola</h2>
+  <p class="demo-help">Pilih contoh atau ubah regex dan teks uji, lalu klik <strong>Uji pola</strong>. Hasil cocok dan bagian teks yang sesuai baru muncul setelah tombol ditekan.</p>
   <label for="rgx-preset">Contoh pola
     <select id="rgx-preset">
       <option value="email">Format email</option>
@@ -100,36 +105,40 @@ ${figure('<svg viewBox="0 0 620 145" role="img" aria-label="Alur pola regex ke N
   <label for="rgx-text">Teks uji
     <textarea id="rgx-text" rows="3" maxlength="300">Hubungi saya di belajar@example.com</textarea>
   </label>
-  <p id="rgx-status" aria-live="polite"></p>
-  <div id="rgx-highlight" class="note" aria-label="Teks dengan bagian yang cocok disorot"></div>
+  <button class="btn" id="rgx-run" type="button">Uji pola</button>
+  <div id="rgx-result" hidden>
+    <p id="rgx-status" aria-live="polite"></p>
+    <div id="rgx-highlight" class="note" aria-label="Teks dengan bagian yang cocok disorot"></div>
+  </div>
   <h3>Mini-demo NLP: tokenization dan stemming sederhana</h3>
+  <p class="demo-help">Klik tombol untuk memisahkan kalimat menjadi kata, lalu melihat contoh pemotongan imbuhan sederhana.</p>
   <label for="rgx-nlp-text">Kalimat
     <input id="rgx-nlp-text" type="text" value="melihat dituliskan makanan">
   </label>
   <button class="btn" id="rgx-nlp-run" type="button">Pecah dan potong imbuhan</button>
-  <p id="rgx-nlp-output" aria-live="polite"></p>
+  <p id="rgx-nlp-output" aria-live="polite" hidden></p>
 </section>`;
 
 const HARDWARE_HTML = `
 <h1>Desain Perangkat Keras dan Sirkuit Digital</h1>
-<p class="lead">Rangkaian sekuensial menyimpan state saat ini dan memakai logika untuk menentukan state berikutnya.</p>
+<p class="lead">Rangkaian sekuensial menyimpan state (kondisi saat ini) dan memakai logika untuk menentukan kondisi berikutnya.</p>
 <p>Finite State Machine menjadi dasar counter, register, unit kontrol pada CPU, lampu lalu lintas, dan mesin penjual otomatis.</p>
 ${figure('<svg viewBox="0 0 620 160" role="img" aria-label="State saat ini masuk ke register, lalu logika menghitung state berikutnya"><rect class="box" x="20" y="45" width="150" height="65" rx="12"/><rect class="hot" x="235" y="45" width="150" height="65" rx="12"/><rect class="box" x="450" y="45" width="150" height="65" rx="12"/><path class="line" d="M170 77h65M385 77h65M525 110C525 145 95 145 95 110"/><text x="95" y="75" text-anchor="middle">Logika</text><text x="95" y="94" text-anchor="middle">next-state</text><text x="310" y="82" text-anchor="middle">Register</text><text x="525" y="75" text-anchor="middle">State</text><text x="525" y="94" text-anchor="middle">berikutnya</text></svg>', 'Register menyimpan state; logika memilih perubahan saat menerima input.') }
 <section class="demo" aria-label="Demo counter lampu lalu lintas dan vending machine">
   <h2>Demo A: Lampu lalu lintas</h2>
-  <p>Setiap Tick memindahkan lampu ke state berikutnya.</p>
+  <p class="demo-help">Urutannya Merah → Hijau → Kuning → Merah. Klik <strong>Tick</strong> untuk satu pergantian, atau <strong>Mulai otomatis</strong> untuk menjalankannya setiap detik.</p>
   <div id="hw-light-fsm"></div>
-  <p id="hw-light-state" aria-live="polite"></p>
+  <p id="hw-light-state" aria-live="polite" hidden></p>
   <div class="sim-bar" role="group" aria-label="Kontrol lampu lalu lintas">
     <button class="btn" id="hw-light-tick" type="button">Tick</button>
     <button class="btn ghost" id="hw-light-auto" type="button" aria-pressed="false">Mulai otomatis</button>
   </div>
 
   <h2>Demo B: Mesin penjual otomatis</h2>
-  <p>Harga barang 3000. Masukkan koin 1000 atau 2000, lalu ambil barang setelah pembayaran cukup.</p>
+  <p class="demo-help">Saldo mulai dari 0 dan harga barang 3000. Masukkan koin 1000 atau 2000; jika saldo cukup, klik <strong>Ambil barang</strong>. Hasil saldo dan kembalian muncul setelah tindakan.</p>
   <div id="hw-vend-fsm"></div>
-  <p id="hw-vend-balance" aria-live="polite"></p>
-  <p id="hw-vend-status" aria-live="polite"></p>
+  <p id="hw-vend-balance" aria-live="polite" hidden></p>
+  <p id="hw-vend-status" aria-live="polite" hidden></p>
   <div class="sim-bar" role="group" aria-label="Masukkan koin ke mesin">
     <button class="btn" id="hw-coin-1000" type="button" aria-label="Masukkan koin 1000">Koin 1000</button>
     <button class="btn" id="hw-coin-2000" type="button" aria-label="Masukkan koin 2000">Koin 2000</button>
@@ -140,49 +149,53 @@ ${figure('<svg viewBox="0 0 620 160" role="img" aria-label="State saat ini masuk
 
 const AI_HTML = `
 <h1>Kecerdasan Buatan dan Robotika</h1>
-<p class="lead">Finite State Machine membantu menggambarkan perubahan perilaku berdasarkan keadaan dan masukan.</p>
-<p>Dalam game, karakter dapat berganti dari patroli ke mengejar, menyerang, atau kabur. Pada robot dan drone, state membantu mengatur urutan misi dan respons terhadap sensor.</p>
-${figure('<svg viewBox="0 0 620 175" role="img" aria-label="Alur perilaku NPC dan misi drone"><circle class="box" cx="90" cy="58" r="38"/><circle class="hot" cx="250" cy="58" r="38"/><circle class="box" cx="410" cy="58" r="38"/><path class="line" d="M128 58h84M288 58h84M450 58h92"/><text x="90" y="63" text-anchor="middle">Patrol</text><text x="250" y="63" text-anchor="middle">Chase</text><text x="410" y="63" text-anchor="middle">Attack</text><text x="90" y="145" text-anchor="middle">Idle</text><text x="250" y="145" text-anchor="middle">Takeoff</text><text x="430" y="145" text-anchor="middle">Waypoint</text><text x="560" y="145" text-anchor="middle">Landing</text><path class="line" d="M128 140h84M288 140h95M477 140h42"/></svg>', 'FSM dapat menggambarkan pilihan perilaku NPC dan urutan misi drone.') }
+<p class="lead">Mesin state (Finite State Machine) mencatat tahap yang sedang berlangsung. Masukan seperti musuh terlihat dapat memindahkan sistem ke tahap berikutnya.</p>
+<p>Dalam game, karakter yang dikendalikan komputer (NPC) bisa berpatroli, mengejar, menyerang, atau kabur. Pada drone, tahap misi menentukan tindakan berikutnya berdasarkan perintah dan kondisi seperti baterai atau sinyal.</p>
+${figure('<div class="ai-flow-set"><section aria-labelledby="ai-flow-npc"><h3 id="ai-flow-npc">Contoh A: Perilaku karakter game</h3><ol class="ai-flow-steps"><li><strong>Patroli</strong><span>NPC berkeliling mencari musuh.</span></li><li><strong>Kejar</strong><span>Musuh terlihat, NPC mendekat.</span></li><li><strong>Serang</strong><span>Jarak dekat, NPC menyerang.</span></li><li><strong>Kabur</strong><span>HP rendah, NPC menjauh.</span></li></ol></section><section aria-labelledby="ai-flow-drone"><h3 id="ai-flow-drone">Contoh B: Urutan misi drone</h3><ol class="ai-flow-steps"><li><strong>Siap</strong><span>Menunggu perintah mulai.</span></li><li><strong>Lepas landas</strong><span>Drone naik ke ketinggian tujuan.</span></li><li><strong>Navigasi</strong><span>Drone menuju titik rute.</span></li><li><strong>Mendarat</strong><span>Misi selesai, drone turun.</span></li></ol><p><strong>Mode aman (Failsafe):</strong> baterai lemah atau sinyal hilang membuat drone menghentikan urutan biasa.</p></section></div>', 'Dua contoh alur state: pilihan perilaku karakter game dan tahapan misi drone.') }
 <section class="demo" aria-label="Demo AI untuk NPC dan drone">
   <h2>Demo A: Perilaku NPC</h2>
+  <p class="demo-help">Coba centang <strong>Musuh terlihat</strong>, lalu <strong>Jarak dekat</strong>. Turunkan HP (nyawa) ke 25 atau kurang untuk melihat NPC memilih kabur.</p>
   <div id="ai-npc-fsm"></div>
   <div class="sim-bar">
     <label><input id="ai-enemy-visible" type="checkbox"> Musuh terlihat</label>
     <label><input id="ai-close-range" type="checkbox"> Jarak dekat</label>
-    <label for="ai-hp">HP rendah
+    <label for="ai-hp">HP (0 habis, 100 penuh)
       <input id="ai-hp" type="range" min="0" max="100" value="80">
     </label>
   </div>
-  <p id="ai-npc-state" aria-live="polite"></p>
-  <p id="ai-npc-reason" aria-live="polite"></p>
+  <p id="ai-npc-state" aria-live="polite" hidden></p>
+  <p id="ai-npc-reason" aria-live="polite" hidden></p>
 
   <h2>Demo B: Urutan misi drone</h2>
+  <p class="demo-help">Tekan tombol berurutan: <strong>Perintah mulai → Tinggi tercapai → Titik rute selesai</strong>. Baterai lemah atau sinyal hilang akan langsung masuk Mode aman. Coba urutan yang salah untuk melihat penjelasannya.</p>
   <div id="ai-drone-fsm"></div>
-  <p id="ai-drone-state" aria-live="polite"></p>
-  <p id="ai-drone-reason" aria-live="polite"></p>
+  <p id="ai-drone-state" aria-live="polite" hidden></p>
+  <p id="ai-drone-reason" aria-live="polite" hidden></p>
   <div class="sim-bar" id="ai-drone-events" role="group" aria-label="Kirim event misi drone">
     <button class="btn" type="button" data-event="start">Perintah mulai</button>
     <button class="btn" type="button" data-event="altitude">Tinggi tercapai</button>
-    <button class="btn" type="button" data-event="waypoint">Waypoint selesai</button>
+    <button class="btn" type="button" data-event="waypoint">Titik rute selesai</button>
     <button class="btn ghost" type="button" data-event="battery-low">Baterai lemah</button>
     <button class="btn ghost" type="button" data-event="signal-lost">Kehilangan sinyal</button>
+    <button class="btn" type="button" data-event="landed">Pendaratan selesai</button>
     <button class="btn ghost" type="button" data-event="reset">Ulang</button>
   </div>
 </section>`;
 
 const SECURITY_HTML = `
 <h1>Keamanan Siber dan Protokol Jaringan</h1>
-<p class="lead">State dan pola membantu memeriksa urutan pesan serta menandai teks yang sesuai signature sederhana.</p>
-<p>Protokol komunikasi mempunyai urutan pesan yang diharapkan. IDS dapat memindai paket untuk mencari pola yang perlu diperiksa.</p>
+<p class="lead">Mesin state dan pencarian pola dapat memeriksa urutan pesan serta menandai teks yang perlu ditinjau.</p>
+<p>Protokol komunikasi mempunyai urutan pesan yang diharapkan. IDS (sistem pendeteksi gangguan) memindai paket untuk mencari signature, yaitu pola teks yang ingin ditemukan.</p>
 ${figure('<svg viewBox="0 0 620 150" role="img" aria-label="Paket jaringan melewati sensor IDS sebelum diteruskan"><rect class="box" x="20" y="45" width="120" height="60" rx="12"/><rect class="hot" x="220" y="35" width="170" height="80" rx="12"/><rect class="box" x="480" y="45" width="120" height="60" rx="12"/><path class="line" d="M140 75h80M390 75h90"/><text x="80" y="80" text-anchor="middle">Paket</text><text x="305" y="70" text-anchor="middle">Sensor IDS</text><text x="305" y="92" text-anchor="middle">pola dan state</text><text x="540" y="80" text-anchor="middle">Tujuan</text></svg>', 'Sensor memeriksa isi paket dan urutan komunikasi.') }
 <section class="demo" aria-label="Demo jabat tangan TCP dan pemindai IDS">
   <h2>Demo A: TCP three-way handshake</h2>
+  <p class="demo-help">Tiga langkahnya adalah SYN (klien meminta sambungan), SYN-ACK (server menjawab), lalu ACK (klien mengonfirmasi). Klik tombol untuk mengirim pesan satu per satu.</p>
   <div id="sec-tcp-fsm"></div>
   <div class="sim-cols">
-    <p id="sec-client-state" aria-live="polite"></p>
-    <p id="sec-server-state" aria-live="polite"></p>
+    <p id="sec-client-state" aria-live="polite" hidden></p>
+    <p id="sec-server-state" aria-live="polite" hidden></p>
   </div>
-  <p id="sec-tcp-status" aria-live="polite"></p>
+  <p id="sec-tcp-status" aria-live="polite" hidden></p>
   <div class="sim-bar" id="sec-tcp-events" role="group" aria-label="Kirim pesan handshake TCP">
     <button class="btn" type="button" data-message="SYN">Kirim SYN</button>
     <button class="btn" type="button" data-message="SYN-ACK">Kirim SYN-ACK</button>
@@ -192,20 +205,21 @@ ${figure('<svg viewBox="0 0 620 150" role="img" aria-label="Paket jaringan melew
   </div>
 
   <h2>Demo B: Pindai paket dengan IDS</h2>
-  <p>Pilih paket contoh, lalu cocokkan isinya dengan signature teks sederhana.</p>
+  <p class="demo-help">Pilih paket contoh yang ingin diperiksa, lalu klik <strong>Pindai paket</strong>. Hasil menjelaskan pola teks apa yang ditemukan.</p>
   <div id="sec-packets"></div>
   <button class="btn" id="sec-scan" type="button">Pindai paket</button>
-  <ul id="sec-ids-results" aria-live="polite"></ul>
+  <ul id="sec-ids-results" aria-live="polite" hidden></ul>
   ${note('<p>Ini hanya demo edukasi dengan beberapa pola sederhana, bukan sistem keamanan sungguhan.</p>')}
 </section>`;
 
 const BIOINFORMATICS_HTML = `
 <h1>Bioinformatika: Pencarian Pola DNA</h1>
 <p class="lead">Urutan DNA dapat dipandang sebagai string dengan alfabet A, C, G, dan T.</p>
-<p>Regex dan automata dapat mencari motif tertentu, misalnya <code>GATTACA</code>, di dalam urutan DNA.</p>
+<p>Motif adalah potongan huruf DNA yang dicari. Regex dan automata dapat menemukan motif seperti <code>GATTACA</code> di dalam urutan DNA.</p>
 ${figure('<svg viewBox="0 0 620 145" role="img" aria-label="Urutan DNA diperiksa untuk menemukan motif"><rect class="box" x="20" y="42" width="160" height="60" rx="12"/><rect class="hot" x="230" y="42" width="160" height="60" rx="12"/><rect class="box" x="440" y="42" width="160" height="60" rx="12"/><path class="line" d="M180 72h50M390 72h50"/><text x="100" y="67" text-anchor="middle">ACGTTGATTACA</text><text x="100" y="86" text-anchor="middle">urutan DNA</text><text x="310" y="67" text-anchor="middle">Regex / automata</text><text x="310" y="86" text-anchor="middle">motif GATTACA</text><text x="520" y="67" text-anchor="middle">Motif ditemukan</text><text x="520" y="86" text-anchor="middle">atau tidak</text></svg>', 'Pencarian motif memeriksa urutan DNA sebagai rangkaian simbol.') }
 <section class="demo" aria-label="Demo pencarian motif DNA">
   <h2>Cari motif DNA</h2>
+  <p class="demo-help">Contoh urutan berisi huruf A, C, G, dan T. Ubah motif jika ingin, lalu klik <strong>Cari motif</strong> untuk melihat posisi kemunculannya.</p>
   <label for="bio-sequence">Urutan DNA (A, C, G, T)
     <textarea id="bio-sequence" rows="3" maxlength="300">ACGTTGATTACAGGA</textarea>
   </label>
@@ -213,8 +227,10 @@ ${figure('<svg viewBox="0 0 620 145" role="img" aria-label="Urutan DNA diperiksa
     <input id="bio-motif" type="text" value="GATTACA" maxlength="30">
   </label>
   <button class="btn" id="bio-search" type="button">Cari motif</button>
-  <p id="bio-result" aria-live="polite"></p>
-  <div id="bio-highlight" class="note" aria-label="Urutan DNA dengan motif yang disorot"></div>
+  <div id="bio-output" hidden>
+    <p id="bio-result" aria-live="polite"></p>
+    <div id="bio-highlight" class="note" aria-label="Urutan DNA dengan motif yang disorot"></div>
+  </div>
 </section>`;
 
 const APP_PAGES = {
@@ -228,11 +244,13 @@ const APP_PAGES = {
 
 function initCompiler() {
   const source = document.getElementById('cmp-source');
+  const results = document.getElementById('cmp-results');
   const tokenContainer = document.getElementById('cmp-tokens');
   const parserInput = document.getElementById('cmp-parser-input');
   const stackContainer = document.getElementById('cmp-stack');
   const parserStatus = document.getElementById('cmp-parser-status');
   const stepButton = document.getElementById('cmp-step');
+  const resetButton = document.getElementById('cmp-reset');
   let parser;
 
   const tokenKinds = [
@@ -263,10 +281,12 @@ function initCompiler() {
     parserStatus.className = '';
     parserStatus.textContent = 'Tekan Langkah untuk memeriksa karakter satu demi satu.';
     stepButton.disabled = false;
+    resetButton.disabled = false;
     renderStack();
   };
 
   const runLexer = () => {
+    results.hidden = false;
     tokenContainer.replaceChildren();
     const rawTokens = source.value.match(/\s+|[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?|===?|!==?|<=|>=|&&|\|\||[=+\-*\/<>!]|[{}()[\],;:.]|[^\s]/g) || [];
     rawTokens.filter((token) => !/^\s+$/.test(token)).forEach((token) => {
@@ -293,7 +313,7 @@ function initCompiler() {
   };
 
   const stepParser = () => {
-    if (parser.done) return;
+    if (!parser || parser.done) return;
     if (parser.index >= parser.text.length) {
       if (parser.stack.length) {
         const opening = parser.stack[parser.stack.length - 1];
@@ -333,14 +353,20 @@ function initCompiler() {
 
   document.getElementById('cmp-run').addEventListener('click', runLexer);
   stepButton.addEventListener('click', stepParser);
-  document.getElementById('cmp-reset').addEventListener('click', resetParser);
-  runLexer();
+  resetButton.addEventListener('click', resetParser);
+  source.addEventListener('input', () => {
+    results.hidden = true;
+    parser = undefined;
+    stepButton.disabled = true;
+    resetButton.disabled = true;
+  });
 }
 
 function initRegex() {
   const preset = document.getElementById('rgx-preset');
   const pattern = document.getElementById('rgx-pattern');
   const testText = document.getElementById('rgx-text');
+  const resultPanel = document.getElementById('rgx-result');
   const status = document.getElementById('rgx-status');
   const highlight = document.getElementById('rgx-highlight');
   const nlpText = document.getElementById('rgx-nlp-text');
@@ -376,6 +402,7 @@ function initRegex() {
   };
 
   const runPattern = () => {
+    resultPanel.hidden = false;
     const expression = pattern.value;
     if (!expression) {
       status.className = 'bad';
@@ -418,6 +445,7 @@ function initRegex() {
   };
 
   const runNlp = () => {
+    nlpOutput.hidden = false;
     const words = nlpText.value.match(/[A-Za-z0-9]+/g) || [];
     nlpOutput.replaceChildren();
     if (!words.length) {
@@ -441,13 +469,25 @@ function initRegex() {
     } else {
       pattern.value = '';
     }
-    runPattern();
+    resultPanel.hidden = true;
+    status.className = '';
+    status.textContent = '';
+    highlight.replaceChildren();
   });
-  pattern.addEventListener('input', runPattern);
-  testText.addEventListener('input', runPattern);
+  const clearPatternResult = () => {
+    resultPanel.hidden = true;
+    status.className = '';
+    status.textContent = '';
+    highlight.replaceChildren();
+  };
+  pattern.addEventListener('input', clearPatternResult);
+  testText.addEventListener('input', clearPatternResult);
+  document.getElementById('rgx-run').addEventListener('click', runPattern);
   document.getElementById('rgx-nlp-run').addEventListener('click', runNlp);
-  runPattern();
-  runNlp();
+  nlpText.addEventListener('input', () => {
+    nlpOutput.hidden = true;
+    nlpOutput.replaceChildren();
+  });
 }
 
 let hardwareTrafficTimer = null;
@@ -483,11 +523,11 @@ function initHardware() {
   const lightState = document.getElementById('hw-light-state');
   const trafficRunner = createFsmRunner(trafficMachine, {
     onChange: ({ current }) => {
+      lightState.hidden = false;
       lightState.textContent = `Lampu sekarang: ${stateNames[current]}.`;
     },
   });
   renderFsm('hw-light-fsm', trafficMachine);
-  lightState.textContent = `Lampu sekarang: ${stateNames[trafficRunner.current]}.`;
 
   document.getElementById('hw-light-tick').addEventListener('click', () => trafficRunner.fire('Tick'));
   const autoButton = document.getElementById('hw-light-auto');
@@ -526,6 +566,8 @@ function initHardware() {
   let changeDue = 0;
   const vendingRunner = createFsmRunner(vendingMachine, {
     onChange: ({ ok, from, to, event }) => {
+      balanceElement.hidden = false;
+      vendingStatus.hidden = false;
       if (ok && event && event.startsWith('Koin')) {
         const paid = balanceByState[from] + Number(event.slice(5));
         if (to === 'vend') changeDue = paid - 3000;
@@ -552,8 +594,6 @@ function initHardware() {
     },
   });
   renderFsm('hw-vend-fsm', vendingMachine);
-  balanceElement.textContent = `State: Saldo 0. Saldo: ${balanceByState[vendingRunner.current]}.`;
-  vendingStatus.textContent = 'Pilih koin 1000 atau 2000.';
 
   document.getElementById('hw-coin-1000').addEventListener('click', () => vendingRunner.fire('Koin 1000'));
   document.getElementById('hw-coin-2000').addEventListener('click', () => vendingRunner.fire('Koin 2000'));
@@ -564,71 +604,71 @@ function initHardware() {
 function initAi() {
   const npcMachine = {
     states: [
-      { id: 'patrol', label: 'Patrol', x: 70, y: 90 },
-      { id: 'chase', label: 'Chase', x: 230, y: 90 },
-      { id: 'attack', label: 'Attack', x: 390, y: 90 },
-      { id: 'flee', label: 'Flee', x: 230, y: 220 },
+      { id: 'patrol', label: 'Patroli', x: 70, y: 90 },
+      { id: 'chase', label: 'Kejar', x: 230, y: 90 },
+      { id: 'attack', label: 'Serang', x: 390, y: 90 },
+      { id: 'flee', label: 'Kabur', x: 230, y: 220 },
     ],
     transitions: [
-      { from: 'patrol', to: 'chase', label: 'enemy-visible' },
-      { from: 'patrol', to: 'flee', label: 'low-hp' },
-      { from: 'chase', to: 'attack', label: 'close' },
-      { from: 'chase', to: 'patrol', label: 'enemy-lost' },
-      { from: 'chase', to: 'flee', label: 'low-hp' },
-      { from: 'attack', to: 'chase', label: 'too-far' },
-      { from: 'attack', to: 'flee', label: 'low-hp' },
-      { from: 'flee', to: 'patrol', label: 'recover' },
+      { from: 'patrol', to: 'chase', label: 'Musuh terlihat' },
+      { from: 'patrol', to: 'flee', label: 'HP rendah' },
+      { from: 'chase', to: 'attack', label: 'Jarak dekat' },
+      { from: 'chase', to: 'patrol', label: 'Musuh hilang' },
+      { from: 'chase', to: 'flee', label: 'HP rendah' },
+      { from: 'attack', to: 'chase', label: 'Jarak jauh' },
+      { from: 'attack', to: 'flee', label: 'HP rendah' },
+      { from: 'flee', to: 'patrol', label: 'HP pulih' },
     ],
     start: 'patrol',
     finals: [],
   };
-  const npcNames = { patrol: 'Patrol', chase: 'Chase', attack: 'Attack', flee: 'Flee' };
+  const npcNames = { patrol: 'Patroli', chase: 'Kejar', attack: 'Serang', flee: 'Kabur' };
   const npcState = document.getElementById('ai-npc-state');
   const npcReason = document.getElementById('ai-npc-reason');
-  let lastNpcReason = 'NPC mulai berpatroli.';
   const npcRunner = createFsmRunner(npcMachine, {
     onChange: ({ ok, current, event, from }) => {
-      npcState.textContent = `State NPC: ${npcNames[current]}.`;
+      npcState.hidden = false;
+      npcReason.hidden = false;
+      npcState.textContent = `Tahap NPC: ${npcNames[current]}.`;
       const reasons = {
-        'enemy-visible': 'Musuh terlihat, jadi NPC mengejar.',
-        close: 'Jarak sudah dekat, jadi NPC menyerang.',
-        'enemy-lost': 'Musuh tidak terlihat, jadi NPC kembali berpatroli.',
-        'low-hp': 'HP rendah, jadi NPC memilih kabur.',
-        'too-far': 'Jarak terlalu jauh, jadi NPC kembali mengejar.',
-        recover: 'HP tidak lagi rendah, NPC kembali berpatroli.',
+        'Musuh terlihat': 'NPC melihat musuh, lalu berpindah dari Patroli ke Kejar.',
+        'Jarak dekat': 'NPC sudah dekat dengan musuh, lalu berpindah ke Serang.',
+        'Musuh hilang': 'NPC tidak lagi melihat musuh, lalu kembali ke Patroli.',
+        'HP rendah': 'HP 25 atau kurang, jadi NPC memilih Kabur.',
+        'Jarak jauh': 'Musuh menjauh, jadi NPC kembali ke Kejar.',
+        'HP pulih': 'HP sudah di atas 25, jadi NPC kembali ke Patroli.',
       };
-      lastNpcReason = ok
+      npcReason.textContent = ok
         ? reasons[event] || 'State NPC berubah.'
-        : `Transisi "${event}" tidak tersedia dari state ${from}.`;
-      npcReason.textContent = lastNpcReason;
+        : `Perubahan "${event}" belum tersedia dari tahap ${npcNames[from]}.`;
     },
   });
   renderFsm('ai-npc-fsm', npcMachine);
-  npcState.textContent = `State NPC: ${npcNames[npcRunner.current]}.`;
-  npcReason.textContent = lastNpcReason;
 
   const visible = document.getElementById('ai-enemy-visible');
   const close = document.getElementById('ai-close-range');
   const hp = document.getElementById('ai-hp');
   const updateNpc = () => {
+    npcState.hidden = false;
+    npcReason.hidden = false;
     const state = npcRunner.current;
     const lowHp = Number(hp.value) <= 25;
     if (state === 'flee') {
-      if (!lowHp) npcRunner.fire('recover');
+      if (!lowHp) npcRunner.fire('HP pulih');
       else npcReason.textContent = 'HP masih rendah, NPC tetap kabur.';
       return;
     }
     if (lowHp) {
-      npcRunner.fire('low-hp');
+      npcRunner.fire('HP rendah');
     } else if (state === 'patrol' && visible.checked) {
-      const result = npcRunner.fire('enemy-visible');
-      if (result.ok && close.checked) npcRunner.fire('close');
+      const result = npcRunner.fire('Musuh terlihat');
+      if (result.ok && close.checked) npcRunner.fire('Jarak dekat');
     } else if (state === 'chase' && close.checked) {
-      npcRunner.fire('close');
+      npcRunner.fire('Jarak dekat');
     } else if (state === 'chase' && !visible.checked) {
-      npcRunner.fire('enemy-lost');
+      npcRunner.fire('Musuh hilang');
     } else if (state === 'attack' && !close.checked) {
-      npcRunner.fire('too-far');
+      npcRunner.fire('Jarak jauh');
     } else {
       npcReason.textContent = 'Kondisi belum meminta perubahan state.';
     }
@@ -639,62 +679,70 @@ function initAi() {
 
   const droneMachine = {
     states: [
-      { id: 'idle', label: 'Idle', x: 60, y: 100 },
-      { id: 'takeoff', label: 'Takeoff', x: 220, y: 100 },
-      { id: 'nav', label: 'Waypoint', x: 380, y: 100 },
-      { id: 'landing', label: 'Landing', x: 540, y: 100 },
-      { id: 'failsafe', label: 'Failsafe', x: 300, y: 230 },
+      { id: 'idle', label: 'Menunggu perintah', x: 80, y: 120 },
+      { id: 'takeoff', label: 'Naik ke tinggi tujuan', x: 280, y: 120 },
+      { id: 'nav', label: 'Menuju titik rute', x: 480, y: 120 },
+      { id: 'landing', label: 'Mendarat', x: 680, y: 120 },
+      { id: 'failsafe', label: 'Mode aman', x: 380, y: 330 },
     ],
     transitions: [
-      { from: 'idle', to: 'takeoff', label: 'start' },
-      { from: 'idle', to: 'failsafe', label: 'battery-low' },
-      { from: 'idle', to: 'failsafe', label: 'signal-lost' },
-      { from: 'takeoff', to: 'nav', label: 'altitude' },
-      { from: 'takeoff', to: 'failsafe', label: 'battery-low' },
-      { from: 'takeoff', to: 'failsafe', label: 'signal-lost' },
-      { from: 'nav', to: 'landing', label: 'waypoint' },
-      { from: 'nav', to: 'failsafe', label: 'battery-low' },
-      { from: 'nav', to: 'failsafe', label: 'signal-lost' },
-      { from: 'landing', to: 'idle', label: 'landed' },
-      { from: 'landing', to: 'failsafe', label: 'battery-low' },
-      { from: 'landing', to: 'failsafe', label: 'signal-lost' },
-      { from: 'failsafe', to: 'idle', label: 'reset' },
+      { from: 'idle', to: 'takeoff', label: 'Perintah mulai' },
+      { from: 'idle', to: 'failsafe', label: 'Darurat' },
+      { from: 'takeoff', to: 'nav', label: 'Tinggi tercapai' },
+      { from: 'takeoff', to: 'failsafe', label: 'Darurat' },
+      { from: 'nav', to: 'landing', label: 'Titik rute selesai' },
+      { from: 'nav', to: 'failsafe', label: 'Darurat' },
+      { from: 'landing', to: 'idle', label: 'Pendaratan selesai', curve: 80 },
+      { from: 'landing', to: 'failsafe', label: 'Darurat' },
     ],
     start: 'idle',
     finals: [],
   };
-  const droneNames = { idle: 'Idle', takeoff: 'Takeoff', nav: 'Waypoint Navigation', landing: 'Landing', failsafe: 'Failsafe' };
+  const droneNames = { idle: 'Siap', takeoff: 'Lepas landas', nav: 'Navigasi', landing: 'Mendarat', failsafe: 'Mode aman' };
+  const droneEvents = {
+    start: 'Perintah mulai',
+    altitude: 'Tinggi tercapai',
+    waypoint: 'Titik rute selesai',
+    'battery-low': 'Darurat',
+    'signal-lost': 'Darurat',
+    landed: 'Pendaratan selesai',
+  };
+  let droneEmergencyCause = '';
   const droneState = document.getElementById('ai-drone-state');
   const droneReason = document.getElementById('ai-drone-reason');
   const droneRunner = createFsmRunner(droneMachine, {
     onChange: ({ ok, current, event, from }) => {
-      droneState.textContent = `State drone: ${droneNames[current]}.`;
+      droneState.hidden = false;
+      droneReason.hidden = false;
+      droneState.textContent = `Tahap drone: ${droneNames[current]}.`;
       if (event === null) {
-        droneReason.textContent = 'Demo diulang ke state Idle.';
+        droneReason.textContent = 'Demo diulang ke tahap Siap.';
       } else if (!ok) {
-        droneReason.textContent = `Event "${event}" ditolak dari state ${droneNames[from]}.`;
+        const action = event === 'Darurat' ? droneEmergencyCause : event;
+        droneReason.textContent = `Tindakan "${action}" belum sesuai pada tahap ${droneNames[from]}.`;
       } else {
         const reasons = {
-          start: 'Perintah mulai membawa drone ke tahap takeoff.',
-          altitude: 'Tinggi yang dituju tercapai, drone menuju waypoint.',
-          waypoint: 'Waypoint selesai, drone mulai mendarat.',
-          'battery-low': 'Baterai lemah, sistem masuk failsafe.',
-          'signal-lost': 'Sinyal hilang, sistem masuk failsafe.',
-          landed: 'Pendaratan selesai, drone kembali Idle.',
-          reset: 'Failsafe direset ke Idle.',
+          'Perintah mulai': 'Perintah mulai membuat drone bersiap lepas landas.',
+          'Tinggi tercapai': 'Drone mencapai tinggi tujuan, lalu mulai menuju rute.',
+          'Titik rute selesai': 'Drone menyelesaikan rute, lalu mulai mendarat.',
+          'Pendaratan selesai': 'Drone selesai mendarat dan kembali ke tahap Siap.',
         };
-        droneReason.textContent = reasons[event];
+        droneReason.textContent = event === 'Darurat'
+          ? `${droneEmergencyCause}, drone berpindah ke Mode aman.`
+          : reasons[event];
       }
     },
   });
   renderFsm('ai-drone-fsm', droneMachine);
-  droneState.textContent = `State drone: ${droneNames[droneRunner.current]}.`;
-  droneReason.textContent = 'Pilih event untuk melanjutkan atau menguji urutan yang salah.';
   document.getElementById('ai-drone-events').addEventListener('click', (event) => {
     const button = event.target.closest('button[data-event]');
     if (!button) return;
     if (button.dataset.event === 'reset') droneRunner.reset();
-    else droneRunner.fire(button.dataset.event);
+    else {
+      if (button.dataset.event === 'battery-low') droneEmergencyCause = 'Baterai lemah';
+      if (button.dataset.event === 'signal-lost') droneEmergencyCause = 'Sinyal hilang';
+      droneRunner.fire(droneEvents[button.dataset.event]);
+    }
   });
 }
 
@@ -721,6 +769,9 @@ function initSecurity() {
   const tcpStatus = document.getElementById('sec-tcp-status');
   const tcpRunner = createFsmRunner(tcpMachine, {
     onChange: ({ ok, current, event, from }) => {
+      clientState.hidden = false;
+      serverState.hidden = false;
+      tcpStatus.hidden = false;
       clientState.textContent = `Klien: ${stateNames[current]}.`;
       serverState.textContent = `Server: ${current === 'idle' ? 'menunggu koneksi' : current === 'connected' ? 'terhubung' : 'memproses handshake'}.`;
       if (event === null) {
@@ -738,9 +789,6 @@ function initSecurity() {
     },
   });
   renderFsm('sec-tcp-fsm', tcpMachine);
-  clientState.textContent = 'Klien: belum mengirim SYN.';
-  serverState.textContent = 'Server: menunggu koneksi.';
-  tcpStatus.textContent = 'Coba ACK sebelum SYN untuk melihat pesan urutan yang salah.';
   document.getElementById('sec-tcp-events').addEventListener('click', (event) => {
     const button = event.target.closest('button[data-message]');
     if (!button) return;
@@ -770,6 +818,10 @@ function initSecurity() {
     label.appendChild(payload);
     packetList.appendChild(label);
   });
+  packetList.addEventListener('change', () => {
+    results.hidden = true;
+    results.replaceChildren();
+  });
 
   const signatures = [
     { pattern: /' OR 1=1/i, reason: "Pola teks \"' OR 1=1\" ditemukan." },
@@ -777,6 +829,7 @@ function initSecurity() {
     { pattern: /<script>/i, reason: 'Pola teks "<script>" ditemukan.' },
   ];
   document.getElementById('sec-scan').addEventListener('click', () => {
+    results.hidden = false;
     results.replaceChildren();
     const selected = [...packetList.querySelectorAll('input[type="checkbox"]')]
       .map((checkbox, index) => ({ checkbox, packet: examples[index], index }))
@@ -802,10 +855,12 @@ function initSecurity() {
 function initBioinformatics() {
   const sequenceInput = document.getElementById('bio-sequence');
   const motifInput = document.getElementById('bio-motif');
+  const output = document.getElementById('bio-output');
   const result = document.getElementById('bio-result');
   const highlighted = document.getElementById('bio-highlight');
 
   const search = () => {
+    output.hidden = false;
     const sequence = sequenceInput.value.toUpperCase().replace(/\s/g, '');
     const motif = motifInput.value.toUpperCase();
     highlighted.replaceChildren();
@@ -855,7 +910,12 @@ function initBioinformatics() {
   };
 
   document.getElementById('bio-search').addEventListener('click', search);
-  sequenceInput.addEventListener('input', search);
-  motifInput.addEventListener('input', search);
-  search();
+  const hideResult = () => {
+    output.hidden = true;
+    result.className = '';
+    result.textContent = '';
+    highlighted.replaceChildren();
+  };
+  sequenceInput.addEventListener('input', hideResult);
+  motifInput.addEventListener('input', hideResult);
 }
