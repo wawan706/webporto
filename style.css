@@ -22,7 +22,7 @@ html{scroll-behavior:smooth}
 body{margin:0;font:1rem/1.75 var(--sans);color:var(--text);background:var(--bg) radial-gradient(60rem 28rem at 50% -8%,var(--soft),transparent) no-repeat}
 a{color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-main{max-width:920px;margin:0 auto;padding:0 1.25rem 4rem}
+main{max-width:1440px;margin:0 auto;padding:0 1.25rem 4rem}
 #app.home-page:focus-visible{outline:none}
 h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;letter-spacing:-.02em;margin:.5rem 0 1rem}
 h2{font-size:1.6rem;letter-spacing:-.01em;margin:3.2rem 0 .8rem}
@@ -34,7 +34,7 @@ code{font:.88em var(--mono);background:var(--surface-2);padding:.15em .45em;bord
 pre{font:.9rem/1.6 var(--mono);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;overflow-x:auto;color:var(--text)}
 
 /* ========== Header & breadcrumb ========== */
-.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+header.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
   padding:.8rem 1.25rem;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--border)}
 .brand{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none}.brand span{color:var(--accent)}
 .top-actions{display:flex;align-items:center;gap:1.2rem}
@@ -46,7 +46,7 @@ pre{font:.9rem/1.6 var(--mono);background:var(--surface);border:1px solid var(--
 .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
 .theme-toggle svg{width:1.05rem;height:1.05rem}
 :root[data-theme=dark] .moon-icon,:root[data-theme=light] .sun-icon{display:none}
-.crumb{max-width:920px;margin:0 auto;padding:1rem 1.25rem 0;font-size:.9rem;color:var(--muted)}
+.crumb{max-width:1440px;margin:0 auto;padding:1rem 1.25rem 0;font-size:.9rem;color:var(--muted)}
 .crumb a{color:var(--muted)} .crumb [aria-current]{color:var(--text);font-weight:600} .crumb i{margin:0 .5rem;font-style:normal;opacity:.5}
 
 /* ========== Komponen ========== */
@@ -127,11 +127,11 @@ th{background:var(--surface-2);color:var(--text)} td{color:var(--muted)}
 .foot-socials a:hover{color:var(--accent)}
 .foot-socials svg{width:1rem;height:1rem;flex:none}
 
-@media (max-width:720px){.hero{grid-template-columns:1fr;gap:1.5rem;padding-top:2rem}.hero svg{max-width:28rem;margin:0 auto}.top{padding:.8rem 1rem}.top-actions{gap:.65rem}.top-actions nav{gap:.8rem}}
+@media (max-width:720px){.hero{grid-template-columns:1fr;gap:1.5rem;padding-top:2rem}.hero svg{max-width:28rem;margin:0 auto}header.top{padding:.8rem 1rem}.top-actions{gap:.65rem}.top-actions nav{gap:.8rem}}
 @media (max-width:620px){.foot{flex-direction:column;gap:.75rem}.foot-socials{flex-wrap:wrap;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
-  body{background:#fff}.top,.crumb,.foot,.no-print{display:none}
+  body{background:#fff}header.top,.crumb,.foot,.no-print{display:none}
   *{color:#000!important}.card{border-color:#bbb}
 }
 

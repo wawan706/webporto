@@ -127,6 +127,8 @@ const PAGES = {
           ['/materi/elektro/elektronika', 'Elektronika', 'electronics'],
           ['/materi/elektro/telekomunikasi', 'Telekomunikasi & Pengolahan Sinyal', 'telecom'],
           ['/materi/elektro/kendali', 'Sistem Kendali & Instrumentasi', 'control'],
+          ['/materi/elektro/biomedis', 'Biomedis', 'electronics'],
+          ['/materi/elektro/robotika', 'Robotika', 'robot'],
         ].map(([href, title, art]) => topicCard(href, title, art)).join('')}
         ${topicCard('/materi/it', 'Komputer & Informatika', 'computer')}
       </div>`,
@@ -328,6 +330,75 @@ const PAGES = {
         ].map(([href, title, art]) => topicCard(href, title, art)).join('')}
       </div>`,
   },
+  '/materi/it/arsiokom/mips': {
+    title: 'MIPS',
+    render: () => `
+      <h1>MIPS</h1>
+      <p class="lead">MIPS (Microprocessor without Interlocked Pipelined Stages) adalah arsitektur instruction set (ISA) RISC yang digunakan untuk mempelajari hubungan instruksi perangkat lunak dengan cara kerja prosesor.</p>
+      <div class="topic-board">
+        <section class="topic-group">
+          <h2>Pengenalan MIPS</h2>
+          <ul>
+            <li><b>RISC vs CISC:</b> RISC menggunakan instruksi yang relatif sederhana dan seragam; CISC menyediakan instruksi yang lebih kompleks. MIPS merupakan contoh arsitektur RISC.</li>
+            <li><b>Letak MIPS:</b> MIPS berada pada lapisan Instruction Set Architecture, sebagai antarmuka antara perangkat lunak dan implementasi perangkat keras prosesor.</li>
+            <li><b>Arsitektur MIPS:</b> pengenalan model instruksi, register, memori, dan alur eksekusi yang menjadi dasar materi berikutnya.</li>
+          </ul>
+          <ul class="stack" aria-label="Lapisan komputer; MIPS berada pada lapisan instruction set architecture">
+            <li><b>Aplikasi</b><span>Program yang digunakan pengguna</span></li>
+            <li><b>Algoritma</b><span>Langkah penyelesaian masalah</span></li>
+            <li><b>Bahasa pemrograman</b><span>C, Java, dan lainnya</span></li>
+            <li><b>Bahasa assembly</b><span>Representasi instruksi yang mudah dibaca</span></li>
+            <li><b>Machine code</b><span>Instruksi dalam bentuk bit</span></li>
+            <li class="top"><b>Instruction Set Architecture (MIPS)</b><em>Lapisan tempat MIPS berada</em></li>
+            <li><b>Microarchitecture</b><span>Implementasi ISA di dalam prosesor</span></li>
+            <li><b>Gerbang logika &amp; register</b><span>Blok penyusun rangkaian digital</span></li>
+            <li><b>IC &amp; transistor</b><span>Komponen elektronika</span></li>
+            <li><b>Elektronika &amp; fisika</b><span>Dasar perangkat keras</span></li>
+          </ul>
+        </section>
+        <section class="topic-group">
+          <h2>Arsitektur MIPS</h2>
+          <p>Pelajari datapath dan kendali yang menjalankan instruksi MIPS.</p>
+          <ul>
+            <li>Arsitektur MIPS satu siklus</li>
+            <li>Komponen utama MIPS</li>
+            <li>Komponen pendukung MIPS</li>
+            <li>Unit kendali MIPS</li>
+          </ul>
+        </section>
+        <section class="topic-group">
+          <h2>Instruksi MIPS</h2>
+          <ul>
+            <li><b>Tahapan instruksi:</b> Fetch, Decode, Execute</li>
+            <li><b>Format instruksi:</b> Format R, Format I, Format J</li>
+            <li><b>Tipe instruksi:</b> R, Load &amp; Store, Branch</li>
+          </ul>
+        </section>
+        <section class="topic-group">
+          <h2>Bahasa Assembly MIPS</h2>
+          <ul>
+            <li>Tipe instruksi MIPS dan instruksi pemrograman</li>
+            <li>Instruksi aritmetika dan logika</li>
+            <li>Instruksi shift dan pembuatan konstanta</li>
+            <li>Branching, conditional statements, dan unconditional statements</li>
+            <li>Switch case, while loop, dan for loops</li>
+            <li>Array</li>
+            <li>Fungsi / prosedur dan syscall</li>
+            <li>Menjalankan program menggunakan QtSpim</li>
+          </ul>
+        </section>
+        <section class="topic-group">
+          <h2>Addressing Modes</h2>
+          <ul>
+            <li>Pengalamatan register</li>
+            <li>Pengalamatan base atau displacement</li>
+            <li>Pengalamatan immediate</li>
+            <li>Pengalamatan PC-relative</li>
+            <li>Pengalamatan pseudodirect</li>
+          </ul>
+        </section>
+      </div>`,
+  },
   '/materi/it/oop': {
     title: 'Pemrograman Berorientasi Objek',
     render: () => `
@@ -449,6 +520,14 @@ Object.assign(PAGES, {
   '/materi/elektro/kendali': {
     title: 'Sistem Kendali & Instrumentasi',
     render: () => subtopicPage('Sistem Kendali & Instrumentasi', 'Mempelajari sensor, aktuator, kendali otomatis, pengukuran, dan instrumentasi.'),
+  },
+  '/materi/elektro/biomedis': {
+    title: 'Biomedis',
+    render: () => subtopicPage('Biomedis', 'Mempelajari penerapan elektronika, instrumentasi, sensor, dan pemrosesan sinyal pada perangkat serta sistem kesehatan.'),
+  },
+  '/materi/elektro/robotika': {
+    title: 'Robotika',
+    render: () => subtopicPage('Robotika', 'Mempelajari perancangan robot melalui integrasi mekanika, elektronika, sensor, aktuator, kendali, dan pemrograman.'),
   },
   '/materi/aerospace/aerodinamika': {
     title: 'Aerodinamika & Mekanika Fluida',
