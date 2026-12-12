@@ -24,6 +24,48 @@ const card = ({ href, icon, title, desc, featured, tag, art }) => {
   return href ? `<a class="${classes}" href="#${href}">${inner}</a>` : `<div class="${classes}">${inner}</div>`;
 };
 const grid   = (items) => `<div class="grid">${items.map(card).join('')}</div>`;
+
+const topicArt = (type) => {
+  const commonStart = '<svg viewBox="0 0 420 180" role="img" aria-hidden="true">';
+  const commonEnd = '</svg>';
+  const art = {
+    power: '<path d="M210 24v132M168 156h84M178 156l32-132M242 156l-32-132M182 76h56M174 112h72" fill="none" stroke="var(--accent)" stroke-width="5"/><path d="M210 24l-32 52m32-52l32 52M178 76l32 36m32-36l-32 36" fill="none" stroke="var(--text)" stroke-width="3"/>',
+    electronics: '<rect x="145" y="48" width="130" height="84" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/><path d="M170 72h80M170 108h80M210 48v84M145 72H78M275 108h67" fill="none" stroke="var(--text)" stroke-width="4"/><circle cx="210" cy="90" r="18" fill="var(--soft)" stroke="var(--accent)" stroke-width="4"/>',
+    telecom: '<circle cx="210" cy="138" r="8" fill="var(--accent)"/><path d="M210 138V52M210 52c-22 22-22 58 0 86M210 52c22 22 22 58 0 86M210 52c-42 42-42 86 0 86M210 52c42 42 42 86 0 86" fill="none" stroke="var(--accent)" stroke-width="4"/>',
+    control: '<circle cx="210" cy="92" r="58" fill="var(--surface)" stroke="var(--accent)" stroke-width="5"/><path d="M210 92l34-38M210 92l-52 10" fill="none" stroke="var(--text)" stroke-width="5"/><circle cx="210" cy="92" r="8" fill="var(--accent)"/><path d="M150 120h120" stroke="var(--muted)" stroke-width="3"/>',
+    computer: '<rect x="92" y="38" width="236" height="112" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="5"/><rect x="112" y="58" width="196" height="72" rx="5" fill="var(--surface-2)"/><path d="M76 150h268l-18 18H94z" fill="var(--soft)" stroke="var(--text)" stroke-width="4"/>',
+    code: '<rect x="70" y="34" width="280" height="112" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/><path d="M150 70l-38 30 38 30M270 70l38 30-38 30M230 58l-40 84" fill="none" stroke="var(--text)" stroke-width="7" stroke-linecap="round"/>',
+    data: '<rect x="82" y="42" width="256" height="96" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/><ellipse cx="210" cy="58" rx="128" ry="24" fill="var(--soft)" stroke="var(--accent)" stroke-width="4"/><path d="M82 58v62c0 13 57 24 128 24s128-11 128-24V58" fill="none" stroke="var(--text)" stroke-width="4"/>',
+    chip: '<rect x="150" y="50" width="120" height="80" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="5"/><rect x="178" y="78" width="64" height="24" rx="4" fill="var(--soft)" stroke="var(--text)" stroke-width="3"/><path d="M170 50V20M210 50V20M250 50V20M170 130v30M210 130v30M250 130v30M150 70H120M150 110H120M270 70h30M270 110h30" stroke="var(--text)" stroke-width="4"/>',
+    oop: '<circle cx="210" cy="68" r="28" fill="var(--soft)" stroke="var(--accent)" stroke-width="4"/><circle cx="150" cy="128" r="28" fill="var(--surface)" stroke="var(--text)" stroke-width="4"/><circle cx="270" cy="128" r="28" fill="var(--surface)" stroke="var(--text)" stroke-width="4"/><path d="M210 96l-60 32M210 96l60 32" stroke="var(--accent)" stroke-width="4"/>',
+    automata: '<circle cx="100" cy="130" r="30" fill="var(--surface)" stroke="var(--text)" stroke-width="4"/><circle cx="210" cy="70" r="30" fill="var(--soft)" stroke="var(--accent)" stroke-width="4"/><circle cx="320" cy="130" r="30" fill="var(--surface)" stroke="var(--text)" stroke-width="4"/><path d="M128 112l54-30M238 88l54 24M130 130h160" fill="none" stroke="var(--accent)" stroke-width="4"/>',
+    os: '<rect x="100" y="40" width="220" height="100" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/><path d="M100 78h220M150 78v62M210 78v62M270 78v62" stroke="var(--text)" stroke-width="4"/>',
+    network: '<circle cx="210" cy="90" r="24" fill="var(--soft)" stroke="var(--accent)" stroke-width="4"/><circle cx="90" cy="140" r="18" fill="var(--surface)" stroke="var(--text)" stroke-width="4"/><circle cx="330" cy="140" r="18" fill="var(--surface)" stroke="var(--text)" stroke-width="4"/><path d="M190 108l-82 24M230 108l82 24M210 114v34" stroke="var(--accent)" stroke-width="4"/>',
+    airflow: '<path d="M80 90c70-60 100 60 180 0s90 20 90 20M80 130c80-40 120 40 220-20" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/>',
+    structure: '<path d="M80 130l80-80 70 80 110-100M80 130h260M160 50v80M230 130V50" fill="none" stroke="var(--text)" stroke-width="5"/><circle cx="160" cy="50" r="8" fill="var(--accent)"/>',
+    propulsion: '<path d="M130 60h150l60 30-60 30H130z" fill="var(--surface)" stroke="var(--accent)" stroke-width="5"/><path d="M130 70H90v40h40M130 90H60" fill="none" stroke="var(--text)" stroke-width="5"/>',
+    avionics: '<rect x="145" y="48" width="130" height="84" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="5"/><circle cx="210" cy="90" r="22" fill="var(--soft)" stroke="var(--text)" stroke-width="4"/><path d="M210 68v44M188 90h44" stroke="var(--accent)" stroke-width="3"/>',
+    ai: '<circle cx="210" cy="90" r="48" fill="var(--surface)" stroke="var(--accent)" stroke-width="5"/><circle cx="210" cy="90" r="8" fill="var(--accent)"/><path d="M210 42v-18M210 138v18M162 90h-18M258 90h18M176 56l-14-14M244 124l14 14" stroke="var(--text)" stroke-width="4"/>',
+    math: '<text x="210" y="118" text-anchor="middle" fill="var(--accent)" font-size="82" font-family="var(--mono)">1+1</text>',
+    calculus: '<path d="M70 145C120 145 130 38 210 38s90 107 140 107" fill="none" stroke="var(--accent)" stroke-width="6"/><path d="M70 145h280M210 38v107" fill="none" stroke="var(--text)" stroke-width="3"/>',
+    algebra: '<rect x="128" y="42" width="164" height="96" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/><text x="210" y="112" text-anchor="middle" fill="var(--text)" font-size="54" font-family="var(--mono)">x, y</text>',
+    probability: '<rect x="175" y="45" width="70" height="90" rx="12" fill="var(--surface)" stroke="var(--accent)" stroke-width="5"/><circle cx="195" cy="70" r="6" fill="var(--accent)"/><circle cx="225" cy="105" r="6" fill="var(--accent)"/><circle cx="210" cy="88" r="6" fill="var(--accent)"/>',
+  };
+  return commonStart + (art[type] || art.computer) + commonEnd;
+};
+
+const topicCard = (href, title, art) =>
+  `<a class="topic-box topic-link topic-card" href="#${href}"><h3>${title}</h3><div class="topic-art">${topicArt(art)}</div></a>`;
+
+const subtopicPage = (title, description) => `
+  <h1>${title}</h1>
+  <p class="lead">${description}</p>
+  <h2>Ringkasan</h2>
+  <p>Materi ini membahas konsep dasar, hubungan antarbagian, dan penerapannya dalam bidang terkait.</p>
+  <h2>Konsep utama</h2>
+  <ul><li>Konsep dasar dan terminologi</li><li>Prinsip kerja atau metode utama</li><li>Contoh penerapan dan latihan</li></ul>
+  <h2>Referensi</h2>
+  <ul><li>[Buku, artikel, atau dokumentasi teknis]</li></ul>`;
 const figure = (svg, caption) => `<figure class="fig">${svg}<figcaption>${caption}</figcaption></figure>`;
 const note   = (html) => `<div class="note">${html}</div>`;
 const badges = (list) => list.map((b) => `<span class="badge">${b}</span>`).join('');

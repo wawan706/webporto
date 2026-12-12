@@ -58,6 +58,31 @@ a.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 
 .ico-wrap{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--soft);color:var(--accent)}
 .ico{width:24px;height:24px}
 .badge{display:inline-block;font:.78rem var(--mono);padding:.1rem .65rem;border-radius:99px;background:var(--soft);color:var(--accent);margin:.25rem .25rem 0 0}
+.topic-board{display:grid;gap:1.25rem;margin:1.5rem 0}
+.topic-group{padding:1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.topic-group h2{margin:.1rem 0 .25rem;font-size:1.35rem}
+.topic-group>p{margin:.25rem 0 1rem}
+.topic-subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.75rem}
+.topic-subgrid.single-row{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.topic-box{padding:1rem;background:var(--surface-2);border:1px solid var(--border);border-radius:12px}
+.topic-box h3{margin:0 0 .25rem;color:var(--text);font-size:1rem}
+.topic-box p{margin:0;font-size:.88rem}
+.topic-box.topic-box-wide{grid-column:auto}
+.topic-subgrid-nested{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.topic-box.topic-box-small{background:var(--bg)}
+.topic-link{text-decoration:none;color:inherit;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+.topic-link:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 30px -18px var(--accent)}
+.topic-card{overflow:hidden}
+.topic-card h3{margin:0 0 .75rem}
+.topic-art{height:150px;margin:0 -.25rem -.25rem;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center}
+.topic-art svg{display:block;width:100%;height:100%}
+.electro-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.vehicle-card{display:block;padding:1rem;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none}
+.vehicle-card h2{margin:.8rem 0 .25rem;font-size:1.35rem;color:var(--text)}
+.vehicle-card p{margin:0;font-size:.92rem}
+.vehicle-visual{height:220px;overflow:hidden;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
+.vehicle-visual svg{display:block;width:100%;height:100%}
+.space-visual{background:#080d1f}
 .btn{display:inline-block;font:600 .95rem var(--sans);padding:.7rem 1.3rem;border-radius:12px;border:1px solid var(--accent);cursor:pointer;text-decoration:none;
   color:var(--accent-contrast);background:var(--accent);transition:all .25s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -10px var(--accent)}

@@ -112,34 +112,202 @@ const PAGES = {
       <p class="lead">Pilih satu bidang. Tiap bidang punya warna sendiri.</p>
       ${grid([
         { href: '/materi/it',          icon: 'it',      title: 'IT',          desc: 'Ilmu komputer dan rekayasa perangkat lunak' },
-        { href: '/materi/elektronika', icon: 'circuit', title: 'Elektronika', desc: 'Rangkaian, komponen, sistem digital' },
+        { href: '/materi/elektro', icon: 'circuit', title: 'Elektro', desc: 'Sistem tenaga, elektronika, telekomunikasi, kendali, dan komputer' },
         { href: '/materi/aerospace',   icon: 'rocket',  title: 'Aerospace',   desc: 'Penerbangan, orbit, telemetri' },
+        { href: '/materi/matematika',  icon: 'book',    title: 'Matematika',  desc: 'Matematika dasar dan lanjutan' },
       ])}`,
   },
-  '/materi/elektronika': { title: 'Elektronika', render: () => stub('Elektronika') },
-  '/materi/aerospace':   { title: 'Aerospace',   render: () => stub('Aerospace') },
+  '/materi/elektro': {
+    title: 'Elektro',
+    render: () => `
+      <h1>Elektro</h1>
+      <div class="topic-subgrid electro-grid">
+        ${[
+          ['/materi/elektro/tenaga', 'Sistem Tenaga Listrik', 'power'],
+          ['/materi/elektro/elektronika', 'Elektronika', 'electronics'],
+          ['/materi/elektro/telekomunikasi', 'Telekomunikasi & Pengolahan Sinyal', 'telecom'],
+          ['/materi/elektro/kendali', 'Sistem Kendali & Instrumentasi', 'control'],
+        ].map(([href, title, art]) => topicCard(href, title, art)).join('')}
+        ${topicCard('/materi/it', 'Komputer & Informatika', 'computer')}
+      </div>`,
+  },
+  '/materi/aerospace': {
+    title: 'Aerospace',
+    render: () => `
+      <h1>Aerospace</h1>
+      <div class="topic-board">
+        <section class="topic-group">
+          <h2>Divisi / Tim / Materi / Pemahaman</h2>
+          <div class="topic-subgrid">
+            ${[
+              ['/materi/aerospace/aerodinamika', 'Aerodinamika & Mekanika Fluida', 'airflow'],
+              ['/materi/aerospace/struktur', 'Struktur & Material', 'structure'],
+              ['/materi/aerospace/propulsi', 'Sistem Propulsi', 'propulsion'],
+              ['/materi/aerospace/avionik', 'Avionik, Kendali, & Elektronika', 'avionics'],
+              ['/materi/aerospace/perangkat-lunak', 'Perangkat Lunak, Otonomi, & Komputer Visi', 'ai'],
+            ].map(([href, title, art]) => topicCard(href, title, art)).join('')}
+          </div>
+        </section>
+        <section class="topic-group">
+          <h2>Jenis Wahana Aerospace</h2>
+          <div class="topic-subgrid">
+            <a class="vehicle-card topic-link" href="#/materi/aerospace/aeronautika">
+              <div class="vehicle-visual">
+                <svg viewBox="0 0 420 260" role="img" aria-label="Pesawat terbang di orbit Bumi">
+                  <circle cx="210" cy="225" r="145" fill="var(--accent)" opacity=".18"/>
+                  <circle cx="210" cy="225" r="118" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="3"/>
+                  <path d="M55 150c70-48 150-47 310-3" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="8 10"/>
+                  <path d="M115 142l175-32c16-3 29 1 34 10l-43 25-125 23-42 6z" fill="var(--surface)" stroke="var(--text)" stroke-width="3"/>
+                  <path d="M226 110l58 42-72 10zM156 168l-18 44h38l35-43M299 120l30 33-42-5" fill="var(--soft)" stroke="var(--text)" stroke-width="3"/>
+                  <circle cx="182" cy="124" r="5" fill="var(--accent)"/>
+                </svg>
+              </div>
+              <h2>Aeronautika</h2>
+            </a>
+            <a class="vehicle-card topic-link" href="#/materi/aerospace/astronautika">
+              <div class="vehicle-visual space-visual">
+                <svg viewBox="0 0 420 260" role="img" aria-label="Wahana astronautika di luar Bumi">
+                  <rect width="420" height="260" rx="18" fill="#080d1f"/>
+                  <g fill="#fff" opacity=".85"><circle cx="42" cy="48" r="2"/><circle cx="92" cy="92" r="1.5"/><circle cx="342" cy="42" r="2"/><circle cx="378" cy="112" r="1.5"/><circle cx="280" cy="82" r="1.5"/><circle cx="198" cy="38" r="1.5"/></g>
+                  <circle cx="210" cy="130" r="38" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
+                  <rect x="198" y="92" width="24" height="76" rx="12" fill="var(--surface-2)" stroke="var(--text)" stroke-width="3"/>
+                  <rect x="116" y="114" width="82" height="32" rx="4" fill="var(--soft)" stroke="var(--accent)" stroke-width="3"/>
+                  <rect x="222" y="114" width="82" height="32" rx="4" fill="var(--soft)" stroke="var(--accent)" stroke-width="3"/>
+                  <path d="M198 168l-22 43h28l16-43M222 168l22 43h-28l-16-43" fill="var(--soft)" stroke="var(--text)" stroke-width="3"/>
+                </svg>
+              </div>
+              <h2>Astronautika</h2>
+            </a>
+          </div>
+        </section>
+      </div>`,
+  },
+  '/materi/matematika': {
+    title: 'Matematika',
+    render: () => `
+      <h1>Matematika</h1>
+      <div class="topic-board">
+        <section class="topic-group">
+          <h2>Matematika Dasar</h2>
+          <div class="topic-subgrid">
+            ${[
+              ['/materi/matematika/aritmetika', 'Aritmetika', 'math'],
+              ['/materi/matematika/aljabar-dasar', 'Aljabar Dasar', 'algebra'],
+              ['/materi/matematika/geometri', 'Geometri', 'structure'],
+              ['/materi/matematika/trigonometri-dasar', 'Trigonometri Dasar', 'automata'],
+              ['/materi/matematika/statistika-dasar', 'Statistika Dasar', 'probability'],
+            ].map(([href, title, art]) => topicCard(href, title, art)).join('')}
+          </div>
+        </section>
+        <section class="topic-group">
+          <h2>Matematika Lanjutan</h2>
+          <div class="topic-subgrid">
+            <section class="topic-box topic-box-wide">
+              ${topicCard('/materi/matematika/kalkulus', 'Kalkulus', 'calculus')}
+              <div class="topic-subgrid topic-subgrid-nested">
+                ${[
+                  ['/materi/matematika/kalkulus-1', 'Kalkulus 1'],
+                  ['/materi/matematika/kalkulus-2', 'Kalkulus 2'],
+                  ['/materi/matematika/kalkulus-3', 'Kalkulus 3'],
+                ].map(([href, title]) => topicCard(href, title, 'calculus')).join('')}
+              </div>
+            </section>
+            ${topicCard('/materi/matematika/probabilitas-statistika', 'Probabilitas & Statistika', 'probability')}
+            ${topicCard('/materi/matematika/aljabar-linear', 'Aljabar Linear', 'algebra')}
+          </div>
+        </section>
+      </div>`,
+  },
 
   '/materi/it': {
     title: 'IT',
     render: () => `
-      <h1>IT</h1><p class="lead">Sub-bidang yang sedang saya catat.</p>
-      ${grid([
-        { href: '/materi/it/basic',       icon: 'it', title: 'Dasar Pemrograman Komputer', desc: 'Segera hadir' },
-        { href: '/materi/it/dsa',       icon: 'it', title: 'Algoritma dan Struktur Data', desc: 'Segera hadir' },
-        { href: '/materi/it/arsiokom',      icon: 'it', title: 'Arsitektur dan Organisasi Komputer',         desc: 'Segera hadir' },
-        { href: '/materi/it/teori-komputasi', icon: 'it', title: 'Teori Komputasi',             desc: 'Apa yang bisa dan tidak bisa dihitung komputer' },
-        { href: '/materi/it/os',              icon: 'it', title: 'Sistem Operasi',              desc: 'Segera hadir' },
-        { href: '/materi/it/network',              icon: 'it', title: 'Jaringan Komputer',              desc: 'Segera hadir' },
-        { href: '/materi/it/database',              icon: 'it', title: 'Basis Data',              desc: 'Segera hadir' },
-      ])}`,
+      <h1>IT</h1>
+      <div class="topic-subgrid">
+        ${[
+          ['/materi/it/basic', 'Dasar Pemrograman Komputer', 'code'],
+          ['/materi/it/dsa', 'Algoritma dan Struktur Data', 'data'],
+          ['/materi/it/arsiokom', 'Arsitektur dan Organisasi Komputer', 'chip'],
+          ['/materi/it/oop', 'Pemrograman Berorientasi Objek', 'oop'],
+          ['/materi/it/teori-komputasi', 'Teori Komputasi', 'automata'],
+          ['/materi/it/os', 'Sistem Operasi', 'os'],
+          ['/materi/it/network', 'Jaringan Komputer', 'network'],
+          ['/materi/it/database', 'Basis Data', 'data'],
+        ].map(([href, title, art]) => topicCard(href, title, art)).join('')}
+      </div>`,
   },
 
-  '/materi/it/basic':    { title: 'Dasar Pemrograman Komputer', render: () => stub('Dasar Pemrograman Komputer') },
-  '/materi/it/dsa':      { title: 'Algoritma dan Struktur Data', render: () => stub('Algoritma dan Struktur Data') },
-  '/materi/it/arsiokom': { title: 'Arsitektur Komputer',         render: () => stub('Arsitektur Komputer') },
-  '/materi/it/os':       { title: 'Sistem Operasi',              render: () => stub('Sistem Operasi') },
-  '/materi/it/network':  { title: 'Jaringan Komputer',            render: () => stub('Jaringan Komputer') },
-  '/materi/it/database': { title: 'Basis Data',                   render: () => stub('Basis Data') },
+  '/materi/it/basic': {
+    title: 'Dasar Pemrograman Komputer',
+    render: () => `
+      <h1>Dasar Pemrograman Komputer</h1>
+      <div class="topic-subgrid single-row">
+        ${[
+          ['/materi/it/basic/cpp', 'C++', 'code'],
+          ['/materi/it/basic/python', 'Python', 'code'],
+          ['/materi/it/basic/java', 'Java', 'oop'],
+        ].map(([href, title, art]) => topicCard(href, title, art)).join('')}
+      </div>`,
+  },
+  '/materi/it/dsa': {
+    title: 'Algoritma dan Struktur Data',
+    render: () => `
+      <h1>Algoritma dan Struktur Data</h1>
+      <div class="topic-board">
+        <section class="topic-group">
+          <h2>Algoritma</h2>
+          <div class="topic-subgrid">
+            ${[
+              ['/materi/it/dsa/pencarian', 'Pencarian'],
+              ['/materi/it/dsa/pengurutan', 'Pengurutan'],
+              ['/materi/it/dsa/rekursi', 'Rekursi'],
+              ['/materi/it/dsa/greedy', 'Greedy'],
+              ['/materi/it/dsa/divide-conquer', 'Divide and Conquer'],
+              ['/materi/it/dsa/dynamic-programming', 'Dynamic Programming'],
+            ].map(([href, title]) => topicCard(href, title, 'data')).join('')}
+          </div>
+        </section>
+        <section class="topic-group">
+          <h2>Struktur Data</h2>
+          <div class="topic-subgrid">
+            ${[
+              ['/materi/it/dsa/array', 'Array'],
+              ['/materi/it/dsa/linked-list', 'Linked List'],
+              ['/materi/it/dsa/stack', 'Stack'],
+              ['/materi/it/dsa/queue', 'Queue'],
+              ['/materi/it/dsa/tree', 'Tree'],
+              ['/materi/it/dsa/graph', 'Graph'],
+              ['/materi/it/dsa/hash-table', 'Hash Table'],
+            ].map(([href, title]) => topicCard(href, title, 'data')).join('')}
+          </div>
+        </section>
+      </div>`,
+  },
+  '/materi/it/arsiokom': {
+    title: 'Arsitektur dan Organisasi Komputer',
+    render: () => `
+      <h1>Arsitektur dan Organisasi Komputer</h1>
+      <div class="topic-subgrid single-row">
+        ${[
+          ['/materi/it/arsiokom/sap-1', 'SAP-1', 'chip'],
+          ['/materi/it/arsiokom/mips', 'MIPS', 'chip'],
+        ].map(([href, title, art]) => topicCard(href, title, art)).join('')}
+      </div>`,
+  },
+  '/materi/it/oop': {
+    title: 'Pemrograman Berorientasi Objek',
+    render: () => `
+      <h1>Pemrograman Berorientasi Objek</h1>
+      <div class="topic-subgrid single-row">
+        ${[
+          ['/materi/it/oop/java', 'Java', 'oop'],
+          ['/materi/it/oop/python', 'Python', 'oop'],
+        ].map(([href, title, art]) => topicCard(href, title, art)).join('')}
+      </div>`,
+  },
+  '/materi/it/os':       { title: 'Sistem Operasi',              render: () => subtopicPage('Sistem Operasi', 'Mempelajari proses, memori, sistem berkas, penjadwalan, dan antarmuka antara perangkat lunak dengan perangkat keras.') },
+  '/materi/it/network':  { title: 'Jaringan Komputer',            render: () => subtopicPage('Jaringan Komputer', 'Mempelajari komunikasi jaringan, protokol, alamat, routing, perangkat jaringan, dan keamanan.') },
+  '/materi/it/database': { title: 'Basis Data',                   render: () => subtopicPage('Basis Data', 'Mempelajari penyimpanan data, model relasional, query, transaksi, normalisasi, dan integritas data.') },
 
 
   '/materi/it/teori-komputasi': {
@@ -152,12 +320,12 @@ const PAGES = {
         { href: '/materi/it/teori-komputasi/automata',           icon: 'book', title: 'Teori Bahasa dan Automata', desc: 'Hierarki Chomsky interaktif, Tipe 3 sampai Tipe 0, dan pemanfaatannya' },
         { href: '/materi/it/teori-komputasi/complexity',          icon: 'book', title: 'Kompleksitas',              desc: 'Segera hadir' },
         { href: '/materi/it/teori-komputasi/computability',       icon: 'book', title: 'Komputabilitas',             desc: 'Segera hadir' },
-        { href: '/materi/it/teori-komputasi/numericalcomputation',icon: 'book', title: 'Teori Komputasi Numerik',   desc: 'Segera hadir' },
+        { href: '/materi/it/teori-komputasi/numericalcomputation',icon: 'book', title: 'Metode Komputasi Numerik',   desc: 'Segera hadir' },
       ])}`,
   },
   '/materi/it/teori-komputasi/complexity':           { title: 'Kompleksitas',              render: () => stub('Kompleksitas') },
   '/materi/it/teori-komputasi/computability':        { title: 'Komputabilitas',             render: () => stub('Komputabilitas') },
-  '/materi/it/teori-komputasi/numericalcomputation': { title: 'Teori Komputasi Numerik',    render: () => stub('Teori Komputasi Numerik') },
+  '/materi/it/teori-komputasi/numericalcomputation': { title: 'Metode Komputasi Numerik',    render: () => stub('Metode Komputasi Numerik') },
   '/materi/it/teori-komputasi/automata': {
     title: 'Teori Bahasa dan Automata',
     render: () => ARTIKEL_CHOMSKY,
@@ -223,3 +391,132 @@ const PAGES = {
     ...(APP_PAGES.bioinformatika.cleanup ? { cleanup: APP_PAGES.bioinformatika.cleanup } : {}),
   },
 };
+
+Object.assign(PAGES, {
+  '/materi/elektronika': {
+    title: 'Elektro',
+    render: () => `
+      <h1>Elektro</h1>
+      <p class="lead">Halaman Elektronika lama telah diganti nama menjadi Elektro.</p>
+      <p><a class="btn" href="#/materi/elektro">Buka halaman Elektro</a></p>`,
+  },
+  '/materi/elektro/tenaga': {
+    title: 'Sistem Tenaga Listrik',
+    render: () => subtopicPage('Sistem Tenaga Listrik', 'Mempelajari pembangkitan, transmisi, distribusi, proteksi, dan pemanfaatan energi listrik.'),
+  },
+  '/materi/elektro/elektronika': {
+    title: 'Elektronika',
+    render: () => subtopicPage('Elektronika', 'Mempelajari komponen, rangkaian analog dan digital, serta sistem elektronik.'),
+  },
+  '/materi/elektro/telekomunikasi': {
+    title: 'Telekomunikasi & Pengolahan Sinyal',
+    render: () => subtopicPage('Telekomunikasi & Pengolahan Sinyal', 'Mempelajari komunikasi data, transmisi sinyal, modulasi, dan pemrosesan sinyal.'),
+  },
+  '/materi/elektro/kendali': {
+    title: 'Sistem Kendali & Instrumentasi',
+    render: () => subtopicPage('Sistem Kendali & Instrumentasi', 'Mempelajari sensor, aktuator, kendali otomatis, pengukuran, dan instrumentasi.'),
+  },
+  '/materi/aerospace/aerodinamika': {
+    title: 'Aerodinamika & Mekanika Fluida',
+    render: () => subtopicPage('Aerodinamika & Mekanika Fluida', 'Mempelajari aliran udara, gaya aerodinamika, simulasi, dan integrasi airframe.'),
+  },
+  '/materi/aerospace/struktur': {
+    title: 'Struktur & Material',
+    render: () => subtopicPage('Struktur & Material', 'Mempelajari struktur wahana, material komposit dan logam, serta proses manufaktur.'),
+  },
+  '/materi/aerospace/propulsi': {
+    title: 'Sistem Propulsi',
+    render: () => subtopicPage('Sistem Propulsi', 'Mempelajari sistem tenaga penggerak, mesin, motor, propeller, dan roket.'),
+  },
+  '/materi/aerospace/avionik': {
+    title: 'Avionik, Kendali, & Elektronika',
+    render: () => subtopicPage('Avionik, Kendali, & Elektronika', 'Mempelajari navigasi, kendali, sensor, aktuator, dan sistem avionik GNC.'),
+  },
+  '/materi/aerospace/perangkat-lunak': {
+    title: 'Perangkat Lunak, Otonomi, & Komputer Visi',
+    render: () => subtopicPage('Perangkat Lunak, Otonomi, & Komputer Visi', 'Mempelajari perangkat lunak misi, kecerdasan buatan, navigasi otonom, dan computer vision.'),
+  },
+  '/materi/aerospace/aeronautika': {
+    title: 'Aeronautika',
+    render: () => `
+      <h1>Aeronautika</h1>
+      <p class="lead">Wahana yang beroperasi di atmosfer Bumi.</p>
+      <div class="topic-subgrid">
+        ${[
+          ['fixed-wing', 'Fixed-wing'],
+          ['rotary-wing-multirotor', 'Rotary-wing / Multirotor'],
+          ['hybrid-vtol', 'Hybrid / VTOL'],
+          ['aerostat', 'Aerostat'],
+          ['flapping-wing', 'Flapping Wing'],
+        ].map(([slug, title]) => `<a class="topic-box topic-link" href="#/materi/aerospace/aeronautika/${slug}"><h3>${title}</h3></a>`).join('')}
+      </div>`,
+  },
+  '/materi/aerospace/astronautika': {
+    title: 'Astronautika',
+    render: () => `
+      <h1>Astronautika</h1>
+      <p class="lead">Wahana dan sistem yang beroperasi di luar atmosfer Bumi.</p>
+      <div class="topic-subgrid">
+        ${[
+          ['launch-vehicle', 'Launch Vehicle'],
+          ['satelit', 'Satelit'],
+          ['space-probe-rover', 'Space Probe & Rover'],
+          ['crewed-spacecraft-station', 'Crewed Spacecraft & Space Station'],
+        ].map(([slug, title]) => `<a class="topic-box topic-link" href="#/materi/aerospace/astronautika/${slug}"><h3>${title}</h3></a>`).join('')}
+      </div>`,
+  },
+});
+
+const addedSubpages = [
+  ['/materi/aerospace/aeronautika/fixed-wing', 'Fixed-wing'],
+  ['/materi/aerospace/aeronautika/rotary-wing-multirotor', 'Rotary-wing / Multirotor'],
+  ['/materi/aerospace/aeronautika/hybrid-vtol', 'Hybrid / VTOL'],
+  ['/materi/aerospace/aeronautika/aerostat', 'Aerostat'],
+  ['/materi/aerospace/aeronautika/flapping-wing', 'Flapping Wing'],
+  ['/materi/aerospace/astronautika/launch-vehicle', 'Launch Vehicle'],
+  ['/materi/aerospace/astronautika/satelit', 'Satelit'],
+  ['/materi/aerospace/astronautika/space-probe-rover', 'Space Probe & Rover'],
+  ['/materi/aerospace/astronautika/crewed-spacecraft-station', 'Crewed Spacecraft & Space Station'],
+];
+
+[
+  ...addedSubpages,
+  ['/materi/matematika/aritmetika', 'Aritmetika'],
+  ['/materi/matematika/aljabar-dasar', 'Aljabar Dasar'],
+  ['/materi/matematika/geometri', 'Geometri'],
+  ['/materi/matematika/trigonometri-dasar', 'Trigonometri Dasar'],
+  ['/materi/matematika/statistika-dasar', 'Statistika Dasar'],
+  ['/materi/matematika/kalkulus', 'Kalkulus'],
+  ['/materi/matematika/kalkulus-1', 'Kalkulus 1'],
+  ['/materi/matematika/kalkulus-2', 'Kalkulus 2'],
+  ['/materi/matematika/kalkulus-3', 'Kalkulus 3'],
+  ['/materi/matematika/probabilitas-statistika', 'Probabilitas & Statistika'],
+  ['/materi/matematika/aljabar-linear', 'Aljabar Linear'],
+  ['/materi/it/basic/cpp', 'C++'],
+  ['/materi/it/basic/python', 'Python'],
+  ['/materi/it/basic/java', 'Java'],
+  ['/materi/it/oop/java', 'Java - Pemrograman Berorientasi Objek'],
+  ['/materi/it/oop/python', 'Python - Pemrograman Berorientasi Objek'],
+  ['/materi/it/arsiokom/sap-1', 'SAP-1'],
+  ['/materi/it/arsiokom/mips', 'MIPS'],
+  ['/materi/it/dsa/pencarian', 'Pencarian'],
+  ['/materi/it/dsa/pengurutan', 'Pengurutan'],
+  ['/materi/it/dsa/rekursi', 'Rekursi'],
+  ['/materi/it/dsa/greedy', 'Greedy'],
+  ['/materi/it/dsa/divide-conquer', 'Divide and Conquer'],
+  ['/materi/it/dsa/dynamic-programming', 'Dynamic Programming'],
+  ['/materi/it/dsa/array', 'Array'],
+  ['/materi/it/dsa/linked-list', 'Linked List'],
+  ['/materi/it/dsa/stack', 'Stack'],
+  ['/materi/it/dsa/queue', 'Queue'],
+  ['/materi/it/dsa/tree', 'Tree'],
+  ['/materi/it/dsa/graph', 'Graph'],
+  ['/materi/it/dsa/hash-table', 'Hash Table'],
+].forEach(([path, title]) => {
+  if (!PAGES[path]) {
+    PAGES[path] = {
+      title,
+      render: () => subtopicPage(title, `Mempelajari konsep dasar, prinsip kerja, dan penerapan ${title} secara bertahap.`),
+    };
+  }
+});
