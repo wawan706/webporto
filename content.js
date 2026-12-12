@@ -201,24 +201,58 @@ const PAGES = {
         </section>
         <section class="topic-group">
           <h2>Matematika Lanjutan</h2>
-          <div class="topic-subgrid">
-            <section class="topic-box topic-box-wide">
-              ${topicCard('/materi/matematika/kalkulus', 'Kalkulus', 'calculus')}
-              <div class="topic-subgrid topic-subgrid-nested">
-                ${[
-                  ['/materi/matematika/kalkulus-1', 'Kalkulus 1'],
-                  ['/materi/matematika/kalkulus-2', 'Kalkulus 2'],
-                  ['/materi/matematika/kalkulus-3', 'Kalkulus 3'],
-                ].map(([href, title]) => topicCard(href, title, 'calculus')).join('')}
-              </div>
-            </section>
+          <section class="calculus-box">
+            <h3>Kalkulus</h3>
+            <div class="advanced-math-grid">
+              ${[
+                ['/materi/matematika/kalkulus-1', 'Kalkulus 1'],
+                ['/materi/matematika/kalkulus-2', 'Kalkulus 2'],
+                ['/materi/matematika/kalkulus-3', 'Kalkulus 3'],
+              ].map(([href, title]) => topicCard(href, title, 'calculus')).join('')}
+            </div>
+          </section>
+          <div class="advanced-math-grid advanced-math-secondary">
             ${topicCard('/materi/matematika/probabilitas-statistika', 'Probabilitas & Statistika', 'probability')}
             ${topicCard('/materi/matematika/aljabar-linear', 'Aljabar Linear', 'algebra')}
+            ${topicCard('/materi/matematika/matematika-diskrit', 'Matematika Diskrit', 'data')}
           </div>
         </section>
       </div>`,
   },
+  '/materi/matematika/aljabar-linear': {
+    title: 'Aljabar Linear',
+    render: () => `
+      <h1>Aljabar Linear</h1>
+      <p class="lead">Aljabar linear mempelajari vektor, matriks, sistem persamaan linear, transformasi linear, ruang vektor, dan nilai eigen beserta penerapannya.</p>
 
+      <h2>Pendekatan Ilmu Komputer</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="badge">Buku utama</span>
+          <h3>Elementary Linear Algebra: Applications Version, 11th Edition</h3>
+          <p>Howard Anton &amp; Chris Rorres. Menjelaskan aljabar linear dengan contoh aplikasi yang relevan untuk komputasi, grafik, dan pemodelan sistem.</p>
+          <p><a class="btn" href="assets/books/howard_anton_chris_rorres_elementary_linear_algebra_applications_version_11th_edition.pdf" target="_blank" rel="noopener">Buka PDF</a></p>
+        </article>
+      </div>
+
+      <h2>Pendekatan Engineering</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="badge">Buku pendamping</span>
+          <h3>Advanced Engineering Mathematics, 10th Edition</h3>
+          <p>Erwin Kreyszig. Melengkapi pemahaman aljabar linear dengan pendekatan teknik, analisis matriks, sistem linear, dan aplikasinya pada masalah engineering.</p>
+          <p><a class="btn" href="assets/books/advanced-engineering-mathematics_by-erwin-kreyszig-__10th_edition-1.pdf" target="_blank" rel="noopener">Buka PDF</a></p>
+        </article>
+      </div>
+
+      <h2>Topik Utama</h2>
+      <ul>
+        <li>Vektor, matriks, dan sistem persamaan linear</li>
+        <li>Ruang vektor, basis, dimensi, dan transformasi linear</li>
+        <li>Determinan, nilai eigen, dan vektor eigen</li>
+        <li>Ortogonalitas, dekomposisi, dan aplikasi komputasi numerik</li>
+      </ul>`,
+  },
   '/materi/it': {
     title: 'IT',
     render: () => `
@@ -243,9 +277,9 @@ const PAGES = {
       <h1>Dasar Pemrograman Komputer</h1>
       <div class="topic-subgrid single-row">
         ${[
-          ['/materi/it/basic/cpp', 'C++', 'code'],
-          ['/materi/it/basic/python', 'Python', 'code'],
-          ['/materi/it/basic/java', 'Java', 'oop'],
+          ['/materi/it/basic/cpp', 'C++', 'cpp'],
+          ['/materi/it/basic/python', 'Python', 'python'],
+          ['/materi/it/basic/java', 'Java', 'java'],
         ].map(([href, title, art]) => topicCard(href, title, art)).join('')}
       </div>`,
   },
@@ -300,8 +334,8 @@ const PAGES = {
       <h1>Pemrograman Berorientasi Objek</h1>
       <div class="topic-subgrid single-row">
         ${[
-          ['/materi/it/oop/java', 'Java', 'oop'],
-          ['/materi/it/oop/python', 'Python', 'oop'],
+          ['/materi/it/oop/java', 'Java', 'java'],
+          ['/materi/it/oop/python', 'Python', 'python'],
         ].map(([href, title, art]) => topicCard(href, title, art)).join('')}
       </div>`,
   },
@@ -492,6 +526,7 @@ const addedSubpages = [
   ['/materi/matematika/kalkulus-3', 'Kalkulus 3'],
   ['/materi/matematika/probabilitas-statistika', 'Probabilitas & Statistika'],
   ['/materi/matematika/aljabar-linear', 'Aljabar Linear'],
+  ['/materi/matematika/matematika-diskrit', 'Matematika Diskrit'],
   ['/materi/it/basic/cpp', 'C++'],
   ['/materi/it/basic/python', 'Python'],
   ['/materi/it/basic/java', 'Java'],

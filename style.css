@@ -70,11 +70,15 @@ a.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 
 .topic-box.topic-box-wide{grid-column:auto}
 .topic-subgrid-nested{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 .topic-box.topic-box-small{background:var(--bg)}
+.advanced-math-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem}
+.advanced-math-secondary{margin-top:.75rem}
+.calculus-box{margin-bottom:.75rem;padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.calculus-box>h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--text)}
 .topic-link{text-decoration:none;color:inherit;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
 .topic-link:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 12px 30px -18px var(--accent)}
 .topic-card{overflow:hidden}
 .topic-card h3{margin:0 0 .75rem}
-.topic-art{height:150px;margin:0 -.25rem -.25rem;border-radius:10px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center}
+.topic-art{height:150px;margin:.25rem 0 0;display:grid;place-items:center}
 .topic-art svg{display:block;width:100%;height:100%}
 .electro-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .vehicle-card{display:block;padding:1rem;background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);text-decoration:none}
@@ -83,6 +87,7 @@ a.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 
 .vehicle-visual{height:220px;overflow:hidden;border-radius:12px;background:var(--surface);border:1px solid var(--border)}
 .vehicle-visual svg{display:block;width:100%;height:100%}
 .space-visual{background:#080d1f}
+@media (max-width:620px){.advanced-math-grid{grid-template-columns:1fr}}
 .btn{display:inline-block;font:600 .95rem var(--sans);padding:.7rem 1.3rem;border-radius:12px;border:1px solid var(--accent);cursor:pointer;text-decoration:none;
   color:var(--accent-contrast);background:var(--accent);transition:all .25s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -10px var(--accent)}
